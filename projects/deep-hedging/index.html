@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Deep Hedging · Jude Pereira</title><meta name="description" content="Neural networks that hedge options under transaction costs, trained on Black–Scholes, regime-switching, and Heston markets.">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><title>Deep Hedging · Jude Pereira</title><meta name="description" content="Neural hedging with the volatility regime hidden: within 2% of an oracle that can see it.">
   <meta name="author" content="Jude Pereira"><meta name="keywords" content="jude pereira, quantitative research, quant developer, ai engineer, llm agents, backtesting, derivatives pricing, deep hedging, machine learning, theoretical physics, asu">
   <link rel="canonical" href="https://jude2510.github.io/projects/deep-hedging/"><!-- Open Graph --><meta property="og:type" content="website">
   <meta property="og:site_name" content="Jude Pereira">
   <meta property="og:locale" content="en">
   <meta property="og:title" content="Deep Hedging · Jude Pereira">
-  <meta property="og:description" content="Neural networks that hedge options under transaction costs, trained on Black–Scholes, regime-switching, and Heston markets.">
+  <meta property="og:description" content="Neural hedging with the volatility regime hidden: within 2% of an oracle that can see it.">
   <meta property="og:url" content="https://jude2510.github.io/projects/deep-hedging/">
   <meta property="og:image" content="https://jude2510.github.io/assets/img/og-card.png"><meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
@@ -148,31 +148,41 @@
     <main class="content" id="main" tabindex="-1">
       <div class="container">
         <div class="page-header">
-  <h1>Deep Hedging</h1><p class="lead">Neural networks that hedge options under transaction costs, trained on Black–Scholes, regime-switching, and Heston markets.</p><ul class="page-topics"><li class="topic">Derivatives hedging</li><li class="topic">Deep learning</li><li class="topic">Risk measures</li></ul></div>
+  <h1>Deep Hedging</h1><p class="lead">Neural hedging with the volatility regime hidden: within 2% of an oracle that can see it.</p><ul class="page-topics"><li class="topic">Derivatives hedging</li><li class="topic">Deep learning</li><li class="topic">Risk measures</li></ul></div>
 
 <div class="prose">
   <p>Final project for The Erdős Institute’s Summer 2026 Quantitative Finance Boot Camp, May – July 2026, with Francis White, Ahmadreza Khazaeipoul, Antareep Gogoi, and Gabriella Torres Nothaft.</p>
 
-<p><a href="https://github.com/gtnothaft/deephedging">Code on GitHub</a></p>
+<p><a href="https://github.com/gtnothaft/deephedging">Code on GitHub</a> · <a href="https://github.com/gtnothaft/deephedging/tree/main/deep_hedging_markov">my part</a></p>
 
 <h3 id="the-idea">The idea</h3>
 
-<p>Textbook delta hedging assumes you can rebalance continuously and for free. Real hedging happens at discrete times and every trade costs money. Deep hedging, following Buehler, Gonon, Teichmann and Wood (2019), drops the pricing formula entirely: a neural network chooses the hedge position at each rebalancing date and is trained directly on simulated price paths to minimize a risk measure of the final profit and loss.</p>
+<p>Textbook delta hedging assumes you can rebalance continuously, for free, in a market whose parameters you know. Real hedging happens at discrete times, every trade costs money, and volatility changes without warning. Deep hedging, following Buehler, Gonon, Teichmann and Wood (2019), drops the pricing formula: a neural network chooses the hedge position at each rebalancing date and is trained directly on simulated price paths to minimize a risk measure of the final profit and loss.</p>
 
-<h3 id="what-we-did">What we did</h3>
+<h3 id="my-part-hedging-when-volatility-switches-regimes">My part: hedging when volatility switches regimes</h3>
 
-<ul>
-  <li>Trained neural-network hedging strategies on simulated <strong>Black–Scholes</strong>, <strong>Markov-switching volatility</strong>, and <strong>Heston</strong> price paths.</li>
-  <li>Optimized <strong>CVaR</strong> and <strong>entropic risk</strong> of the hedged P&amp;L under proportional transaction costs and discrete rebalancing.</li>
-  <li>Benchmarked against analytical Black–Scholes and Heston delta hedges.</li>
-</ul>
-
-<h3 id="results">Results</h3>
+<p>I built the experiments in a market whose volatility jumps between 20% and 70% according to a hidden two-state Markov chain. The network never sees which regime it is in; the benchmark is the Markov delta, an oracle that does. Both are scored on CVaR at 50% of the hedged P&amp;L (lower is better), out of sample on 100,000 paths.</p>
 
 <ul>
-  <li>With 1% transaction costs, the network cut the mean P&amp;L loss by <strong>53%</strong> relative to Black–Scholes delta hedging.</li>
-  <li>With 0.5% costs in the Heston market, it <strong>outperformed the analytical Heston delta</strong>.</li>
+  <li><strong>Black–Scholes baseline first.</strong> Replicating Section 4.2 of the paper showed a recurrent network, which sees its own previous position, nearly matching the Black–Scholes delta while a simple network does not.</li>
+  <li><strong>Hidden regime, stock only.</strong> The recurrent network scored <strong>2.22 against the oracle’s 2.18</strong>, within 2% of a strategy that knows the regime.</li>
+  <li><strong>Adding an option as a second instrument.</strong> A 60-day out-of-the-money call’s price leaks information about the hidden regime. With it, the two-instrument oracle’s score falls to 0.90, roughly half the stock-only cost, and the network learns to use the extra signal too.</li>
 </ul>
+
+<figure>
+  <img src="/assets/img/projects/deep-hedging-markov.png" alt="Three panels: out-of-sample P&amp;L distributions for the Markov-delta oracle, a simple network and a recurrent network; the simple network's average position by regime; and the recurrent network's position as a function of its previous position" loading="lazy" />
+  <figcaption class="caption">Out-of-sample P&amp;L distributions (left) and the hedge positions the networks learn under hidden regimes.</figcaption>
+</figure>
+
+<h3 id="team-results">Team results</h3>
+
+<ul>
+  <li>Optimized CVaR and entropic risk under proportional transaction costs and discrete rebalancing, across simulated Black–Scholes, Markov-switching, and Heston markets.</li>
+  <li>With 1% transaction costs, a network hedge cut the mean P&amp;L loss by <strong>53%</strong> relative to Black–Scholes delta hedging.</li>
+  <li>With 0.5% costs in the Heston market, the network hedge <strong>outperformed the analytical Heston delta</strong>.</li>
+</ul>
+
+<p><strong>Stack:</strong> Python, PyTorch, NumPy, SciPy.</p>
 
 </div>
 

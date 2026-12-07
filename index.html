@@ -135,7 +135,7 @@
 
   <ul class="research-areas" aria-label="Research areas"><li>Quant Research & Backtesting</li><li>Derivatives Pricing & Hedging</li><li>LLM Agents & AI Engineering</li><li>Ph.D., Theoretical Physics</li></ul>
 
-  <div class="bio"><p>I’m a quantitative researcher and AI engineer. At <a href="https://fennel.com">Fennel Markets</a> I build production portfolio-analytics APIs, a backtesting engine with transaction-cost modeling, and AI portfolio insights served by an agent on Amazon Bedrock AgentCore. I also built <a href="/projects/agentic-backtester/">Agentic Backtester</a>, where LLM agents turn a trading strategy written in plain English into a backtest on real market data, and my projects on <a href="/projects/price-with-a-smile/">local volatility</a> and <a href="/projects/fraud-detection/">fraud detection</a> won top honors at <a href="https://www.erdosinstitute.org">The Erdős Institute</a>.</p>
+  <div class="bio"><p>I’m a quantitative researcher and AI engineer. At <a href="https://fennel.com">Fennel Markets</a> I build production portfolio-analytics APIs, a five-strategy backtesting engine with transaction-cost modeling, and AI portfolio insights served by an agent on Amazon Bedrock AgentCore. I also built <a href="/projects/agentic-backtester/">Agentic Backtester</a>, where LLM agents turn a trading strategy written in plain English into a backtest on real market data in under a minute. My <a href="/projects/price-with-a-smile/">local-volatility backtest</a>, cut from 5 hours to 12 minutes on HPC, and my <a href="/projects/fraud-detection/">fraud-detection model</a>, at 0.80 ROC-AUC on 600,000 transactions, won top honors at <a href="https://www.erdosinstitute.org">The Erdős Institute</a>.</p>
 
 <p>My foundation is theoretical physics. I’m finishing a Ph.D. at Arizona State University (expected 2027), where I found new solutions to the Yang–Mills equations, proved their stability, and computed how much a black hole’s horizon fluctuates under quantum gravity, across <a href="/publications/">10 papers</a>. Before that I did Part III of the Mathematical Tripos at Cambridge as a Cambridge Trust scholar. I’m looking for full-time roles in quantitative research, quant development, and AI engineering.</p>
 </div>
@@ -214,16 +214,22 @@
     <h2>Selected Projects</h2>
     <a href="/projects/">all projects →</a>
   </div>
-  <div class="cards"><a class="card" href="/projects/agentic-backtester/"><div class="card__body">
-    <h3 class="card__title">Agentic Backtester</h3><ul class="card__topics"><li class="topic">LLM agents</li><li class="topic">Backtesting</li><li class="topic">AWS</li></ul><p class="card__desc">Describe a trading strategy in plain English; LLM agents turn it into code, backtest it on real market data, and write up the results.</p>
+  <div class="cards"><a class="card" href="/projects/agentic-backtester/"><div class="card__media card__media--plot">
+      <img src="/assets/img/projects/thumbs/thumb-agentic-backtester.jpg" alt="Diagram: a plain-English strategy goes through four steps (an LLM writes code, market data is fetched, the backtest runs, an LLM writes the report) to a report of return, Sharpe and drawdown" loading="lazy" width="1200" height="750">
+    </div><div class="card__body">
+    <h3 class="card__title">Agentic Backtester</h3><ul class="card__topics"><li class="topic">LLM agents</li><li class="topic">Backtesting</li><li class="topic">AWS</li></ul><p class="card__desc">LLM agents turn a plain-English strategy into a real-data backtest in under a minute, at ~$0.05 a run.</p>
   </div>
 </a>
-<a class="card" href="/projects/deep-hedging/"><div class="card__body">
-    <h3 class="card__title">Deep Hedging</h3><ul class="card__topics"><li class="topic">Derivatives hedging</li><li class="topic">Deep learning</li><li class="topic">Risk measures</li></ul><p class="card__desc">Neural networks that hedge options under transaction costs, trained on Black–Scholes, regime-switching, and Heston markets.</p>
+<a class="card" href="/projects/deep-hedging/"><div class="card__media card__media--plot">
+      <img src="/assets/img/projects/thumbs/thumb-deep-hedging.jpg" alt="Out-of-sample P&L distributions on 100,000 paths for the Markov-delta oracle (score 2.181), a simple network (2.718) and a recurrent network (2.219)" loading="lazy" width="1200" height="750">
+    </div><div class="card__body">
+    <h3 class="card__title">Deep Hedging</h3><ul class="card__topics"><li class="topic">Derivatives hedging</li><li class="topic">Deep learning</li><li class="topic">Risk measures</li></ul><p class="card__desc">Neural hedging with the volatility regime hidden: within 2% of an oracle that can see it.</p>
   </div>
 </a>
-<a class="card" href="/projects/price-with-a-smile/"><div class="card__body">
-    <h3 class="card__title">Price with a Smile: Local Volatility Surface & Backtest</h3><ul class="card__topics"><li class="topic">Volatility surfaces</li><li class="topic">PDE pricing</li><li class="topic">HPC</li></ul><p class="card__desc">Top project, Erdős Fall 2025. Local-volatility calibration and a delta-hedging backtest on real SPX options.</p>
+<a class="card" href="/projects/price-with-a-smile/"><div class="card__media card__media--plot">
+      <img src="/assets/img/projects/thumbs/thumb-price-with-a-smile.jpg" alt="SPX implied-volatility smiles against strike over forward on 30 September 2025" loading="lazy" width="1200" height="750">
+    </div><div class="card__body">
+    <h3 class="card__title">Price with a Smile: Local Volatility Surface & Backtest</h3><ul class="card__topics"><li class="topic">Volatility surfaces</li><li class="topic">PDE pricing</li><li class="topic">HPC</li></ul><p class="card__desc">Top project, Erdős Fall 2025. SPX local-volatility backtest, cut from 5 hours to 12 minutes on HPC.</p>
   </div>
 </a>
 </div>
