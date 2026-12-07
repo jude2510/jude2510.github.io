@@ -1,36 +1,16 @@
 {%- comment -%}
-  Project card. Expects include.project, and optionally include.index (used to
-  rotate the generated-cover hue so adjacent cards don't look identical).
+  Project card. Expects include.project.
+  include.media=true shows the project's `thumb:` image (16:10, set in its front
+  matter) above the text. The home page's Selected Projects passes it; the
+  /projects/ grid does not, so every card there stays the same height.
 {%- endcomment -%}
 {%- assign proj = include.project -%}
 <a class="card" href="{{ proj.url | relative_url }}">
-  {%- comment -%}
-    Card covers temporarily disabled.
-
-  {%- if proj.img -%}
-    <div class="card__media">
-      <img src="{{ proj.img | relative_url }}" alt="{{ proj.title }}" loading="lazy">
-    </div>
-  {%- else -%}
-    {%- comment -%}
-      No image file: draw the cover in CSS. `monogram:` in front matter wins,
-      otherwise use the initials of the first two words of the title.
-    {%- endcomment -%}
-    {%- if proj.monogram -%}
-      {%- assign mark = proj.monogram -%}
-    {%- else -%}
-      {%- assign mark = '' -%}
-      {%- assign words = proj.title | split: ' ' -%}
-      {%- for w in words limit: 2 -%}
-        {%- assign initial = w | slice: 0 -%}
-        {%- assign mark = mark | append: initial -%}
-      {%- endfor -%}
-    {%- endif -%}
-    <div class="card__media card__media--generated" style="--i: {{ include.index | default: 0 }}" aria-hidden="true">
-      <span>{{ mark | upcase }}</span>
+  {%- if include.media and proj.thumb -%}
+    <div class="card__media card__media--plot">
+      <img src="{{ proj.thumb | relative_url }}" alt="{{ proj.thumb_alt | default: proj.title }}" loading="lazy" width="1200" height="750">
     </div>
   {%- endif -%}
-  {%- endcomment -%}
   <div class="card__body">
     <h3 class="card__title">{{ proj.title }}</h3>
     {%- if proj.topics -%}

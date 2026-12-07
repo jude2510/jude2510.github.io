@@ -49,7 +49,7 @@
     - title: '<a href="/projects/deep-hedging/">Deep Hedging</a>'
       institution: The Erdős Institute Quant Finance Boot Camp
       year: May 2026 - Jul 2026
-      description: 'Neural-network hedging on simulated Black–Scholes, Markov-switching, and Heston paths, optimizing CVaR and entropic risk under transaction costs; cut mean P&L loss by 53% versus Black–Scholes delta at 1% costs.'
+      description: 'Team project on neural-network hedging under transaction costs. I built the Markov-switching volatility experiments, where a recurrent network that never sees the regime comes within 2% of the regime-aware Markov-delta oracle on CVaR. Team results include 53% lower mean P&L loss than Black–Scholes delta at 1% costs.'
     - title: '<a href="/projects/price-with-a-smile/">Price with a Smile: Local Volatility Surface & Backtest</a>'
       institution: The Erdős Institute Quant Finance Boot Camp · Top project
       year: Aug 2025 - Nov 2025

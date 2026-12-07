@@ -1,7 +1,9 @@
 ---
 layout: page
 title: Agentic Backtester
-description: Describe a trading strategy in plain English; LLM agents turn it into code, backtest it on real market data, and write up the results.
+description: "LLM agents turn a plain-English strategy into a real-data backtest in under a minute, at ~$0.05 a run."
+thumb: /assets/img/projects/thumbs/thumb-agentic-backtester.jpg
+thumb_alt: "Diagram: a plain-English strategy goes through four steps (an LLM writes code, market data is fetched, the backtest runs, an LLM writes the report) to a report of return, Sharpe and drawdown"
 importance: 1
 featured: true
 group: quant

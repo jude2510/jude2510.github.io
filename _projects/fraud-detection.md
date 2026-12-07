@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Fraud Detection with Deep Learning
-description: First prize, Erdős Summer 2025. An unsupervised autoencoder for card fraud that beats statistical baselines.
+description: "First prize, Erdős Summer 2025. Fraud autoencoder: 0.80 ROC-AUC, nearly 2× baseline precision."
 importance: 5
 group: quant
 topics:

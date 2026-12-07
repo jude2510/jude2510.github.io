@@ -71,7 +71,7 @@ layout: default
   </div>
   <div class="cards">
     {%- for project in featured -%}
-      {% include project-card.liquid project=project index=forloop.index0 %}
+      {% include project-card.liquid project=project media=true %}
     {%- endfor -%}
   </div>
 </section>
