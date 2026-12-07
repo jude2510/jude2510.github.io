@@ -1,0 +1,1312 @@
+// ===========================================================================
+// COMPONENTS — one block per UI piece, in the order you meet them on the site.
+//   1. Home hero + quicklinks      5. Project cards
+//   2. Buttons, badges, socials    6. Figures (used by project markdown)
+//   3. News list                   7. CV
+//   4. Publications + filters      8. Code blocks
+// ===========================================================================
+
+// --- 1. Home hero ---------------------------------------------------------
+.home-hero {
+  margin: 1.5rem 0 2.5rem;
+}
+.home-hero h1 {
+  margin: 0.4rem 0 0.9rem;
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+}
+.home-hero__lead {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 1.4rem;
+}
+// Portrait: beside the name on wide screens, above it on phones.
+.home-hero__head--photo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "intro photo";
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+}
+.home-hero__intro {
+  grid-area: intro;
+}
+.home-hero__photo {
+  grid-area: photo;
+  width: clamp(8.5rem, 18vw, 11.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px var(--shadow);
+}
+@media (max-width: 640px) {
+  .home-hero__head--photo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "intro";
+  }
+  .home-hero__photo {
+    width: 6.5rem;
+  }
+}
+.home-hero .bio {
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+// Guard against a bio that starts with a heading rather than a paragraph.
+.home-hero .bio > :first-child {
+  margin-top: 0;
+}
+.home-hero .bio strong {
+  color: var(--ink);
+}
+
+// The research thesis, stated as labels rather than buried in the bio. Sits
+// ABOVE the bio, so it is read before the paragraph it summarises.
+//
+// Deliberately NOT .badge — badges are accent-filled and there is already an
+// accent eyebrow four lines up. The mono face does the differentiating instead
+// of colour, and --ink (not --muted) because this is a primary claim about the
+// work, not metadata about it.
+.research-areas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  // Matches the lead's 1.4rem above it, so the row sits on the hero's existing
+  // vertical rhythm rather than introducing a second one.
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+.research-areas li {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+// Hairline separator between labels, not a bullet — keeps the row on one
+// typographic plane.
+.research-areas li:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.9rem;
+  color: var(--line-strong);
+}
+
+// --- Highlights strip -----------------------------------------------------
+// Three checkable results, banded between hairlines so the eye catches it on
+// the way past the hero. Typographic, not KPI cards: no boxes, no accent fills,
+// no oversized numerals — the content is impressive enough without the frame.
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 2.5rem 0;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+// NOT `.highlight` — that class belongs to Rouge (see _config.yml
+// `css_class: highlight`), so a bare `.highlight` rule here leaked
+// `display: flex` onto every code block wrapper on the site.
+.highlights__item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.highlights__label {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.highlights__detail {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+// --- Research threads -----------------------------------------------------
+// Full-width stacked panels, NOT a 3-across card grid. Each thread carries a
+// ~25-word question, which at one-third of 880px would wrap to eight cramped
+// lines. Stacking also buys the scale variation the page was missing: these
+// read as the largest thing after the hero, which is the intent.
+.threads {
+  display: grid;
+  gap: 1rem;
+}
+// Flex, NOT grid. The first attempt used `grid-template-columns: auto 1fr` with
+// `grid-row: 1 / -1` on the icon — but with no explicit `grid-template-rows`
+// the explicit grid has zero rows, so `-1` resolves to line 1 and the span
+// collapses. The icon then never claimed column 1, the auto-placed question
+// took it instead, and `auto` sized that column to the question's 58ch measure:
+// question on the left, title and evidence stranded on the right.
+// A flex row with a single body wrapper cannot get into that state.
+.thread {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+// Compact variant for /projects/, where the panels are a list to scan rather
+// than the page's centrepiece. Scoped to `--link` so the home page is unchanged.
+// Spacing values here are the card's, so the two halves of /projects/ sit on
+// one scale: `.cards` gap, and `.card__body` padding and internal rhythm.
+.project-group .threads {
+  gap: 0.45rem;
+}
+.thread--link {
+  gap: 0.85rem;
+  padding: 0.7rem 0.8rem 0.75rem;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.thread--link:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px var(--shadow);
+  text-decoration: none;
+}
+.thread--link .thread__icon {
+  padding-top: 0;
+}
+.thread--link .thread__icon svg {
+  width: 20px;
+  height: 20px;
+}
+// The panel is the link, so the title must not pick up the global anchor color.
+.thread--link .thread__name {
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.thread--link:hover .thread__name {
+  color: var(--accent);
+}
+.thread--link .thread__q {
+  font-size: 0.855rem;
+  line-height: 1.45;
+}
+// Wide enough that the longest rail entry — "HotStorage '24 — Best Paper" —
+// sits on one line. Below this the rail wraps to four lines and becomes the
+// tallest thing in the panel, which is what was setting the row height.
+// `align-self` overrides the `align-items: flex-start` on `.thread`, so the
+// rail centres against the title and question beside it instead of hanging
+// from the top edge with all its slack below.
+.thread--link .thread__evidence {
+  align-self: center;
+  width: 13.5rem;
+  margin-top: 0;
+  padding-left: 0.85rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+.thread--link .thread__evidence li {
+  margin-bottom: 0.18rem;
+}
+
+.thread__icon {
+  flex: none;
+  display: block;
+  padding-top: 0.15rem;
+  line-height: 0; // no phantom descender space under the inline SVG
+  color: var(--accent);
+}
+.thread__icon svg {
+  width: 26px;
+  height: 26px;
+}
+.thread__body {
+  flex: 1;
+  min-width: 0; // lets the question wrap instead of stretching the panel
+}
+.thread__name {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+// The question is the memorable line, so it gets --ink rather than --muted and
+// sits a step above body-adjacent metadata. No max-width: the evidence sidebar
+// beside it already holds the question to roughly a 63ch measure at the widest,
+// so capping it again would only strand whitespace in the middle of the panel.
+.thread__q {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+// Right sidebar: the proof points, set like margin notes against the claim on
+// the left. Fixed width rather than a fraction so the rule between the two
+// columns lands in the same place on every panel regardless of how much
+// evidence each thread carries.
+.thread__evidence {
+  flex: none;
+  width: 12.5rem;
+  margin: 0.15rem 0 0;
+  padding: 0 0 0 1rem;
+  border-left: 1px solid var(--line);
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.thread__evidence li {
+  margin: 0 0 0.3rem;
+}
+.thread__evidence li:last-child {
+  margin-bottom: 0;
+}
+// Below ~760px three columns stop fitting: the question drops under ~48ch and
+// starts reading as a narrow trench. Wrap the sidebar underneath instead, where
+// it becomes a full-width footer — the rule turns from a left border into a top
+// border so it still reads as a separate band. Icon and title stay side by side.
+@media (max-width: 760px) {
+  .thread {
+    flex-wrap: wrap;
+  }
+  .thread__evidence {
+    width: 100%;
+    margin: 0.9rem 0 0;
+    padding: 0.75rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .thread--link .thread__evidence {
+    width: 100%;
+    margin-top: 0.7rem;
+    padding: 0.6rem 0 0;
+  }
+}
+
+// Narrow phones: stack the icon above the text too, rather than squeezing the
+// question into a ~30ch trench beside it.
+@media (max-width: 520px) {
+  .thread {
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.15rem 1.2rem;
+  }
+  .thread--link {
+    gap: 0.45rem;
+    padding: 0.7rem 0.8rem 0.75rem;
+  }
+  .thread__icon {
+    padding-top: 0;
+  }
+  .thread__evidence {
+    margin-top: 0.35rem;
+  }
+}
+
+.quicklinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+}
+.quicklink {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.85rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.quicklink:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px var(--shadow);
+  text-decoration: none;
+}
+.quicklink svg {
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.quicklink__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.quicklink__desc {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+// --- 2. Buttons, badges, socials -----------------------------------------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+// Outline variant for Buttons.
+.btn--quiet {
+  border-color: var(--line-strong); // the border IS the control boundary
+  background: transparent;
+  color: var(--ink); // inherited by the SVG
+  font-weight: 400;
+}
+.btn--quiet span {
+  color: var(--muted);
+}
+.btn--quiet:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  opacity: 1; // .btn:hover dims a filled pill; an outline one has nothing to dim
+}
+.btn--quiet:hover span {
+  color: var(--accent); // label follows the icon on hover, or they split colours
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.badge--tag {
+  background: transparent;
+  border-color: var(--line-strong); // the border IS the control boundary
+  color: var(--muted);
+  cursor: pointer;
+}
+.badge--tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+// Highlights on a publication row. `--flag` is hand-set per entry (tags:) and
+// shouts a little; `--status` is derived from `status:` and only murmurs.
+.badge--flag {
+  background: var(--accent);
+  color: var(--bg);
+}
+.badge--status {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+// INSPIRE citation count: a fact about the paper, not a control, so it reads
+// as quiet text until hovered.
+.badge--cites {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+  padding-inline: 0.3rem;
+}
+.pub-footnote {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.badge--cites:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+// Socials
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.75rem 0 0;
+}
+.hero-cta .btn {
+  white-space: nowrap; // never break "View Google Scholar" across two lines
+  padding-inline: 0.65rem;
+  font-size: clamp(0.75rem, 2.1vw, 0.85rem);
+}
+.hero-cta .btn svg {
+  width: 20px;
+  height: 20px;
+}
+.hero-cta__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line-strong); // the border IS the control boundary
+  border-radius: 999px;
+  color: var(--ink);
+}
+.hero-cta__icon:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.hero-cta__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+// --- 3. News list ---------------------------------------------------------
+.news {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.news__item {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+.news__item:first-child {
+  border-top: 0;
+}
+.news__date {
+  padding-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.news__body p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 480px) {
+  .news__item {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+
+// --- 4. Publications ------------------------------------------------------
+// The stats card is shared: `.pub-stats` is the Scholar block and `.repo-stats`
+// the GitHub block, side by side at the top of /publications/. Paired selectors
+// rather than a second copy of the block, so the two cards cannot drift apart.
+.impact-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 0.85rem;
+  margin: 0 0 1.1rem;
+}
+// Both rules are scoped to the same breakpoint because they are the same
+// decision — the cards are wide enough to sit side by side. Stacking the
+// Research Software tiles one per row only makes sense while that card is a
+// narrow column; once the cards drop to one per row on a phone, that same stack
+// spends the full screen width on a label and a single digit, so the tiles go
+// back to the 3-up row the base rule gives them.
+@media (min-width: 46em) {
+  .impact-row {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  .impact-row > .repo-stats > .repo-stats__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.impact-row > .pub-stats,
+.impact-row > .repo-stats {
+  margin: 0;
+}
+
+.pub-stats,
+.repo-stats {
+  margin: 0 0 1.1rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+// The tooltip anchors to the head, not to the little `i` — anchoring it to the
+// button lets it hang off the card's left edge on narrow screens.
+.pub-stats__head,
+.repo-stats__head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.85rem;
+}
+.pub-stats__title,
+.repo-stats__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+}
+.pub-stats__info,
+.repo-stats__info {
+  display: grid;
+  place-items: center;
+  width: 1.18rem;
+  height: 1.18rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 0.68rem;
+  line-height: 1;
+  cursor: help;
+}
+.pub-stats__info:hover,
+.repo-stats__info:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pub-stats__info:focus-visible,
+.repo-stats__info:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pub-stats__tooltip,
+.repo-stats__tooltip {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  width: max-content;
+  max-width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  box-shadow: 0 8px 20px var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s var(--ease),
+    transform 0.15s var(--ease),
+    visibility 0s linear 0.15s;
+}
+// Invisible bridge across the gap, so the pointer can travel from the `i` down
+// to the panel without the panel closing under it.
+.pub-stats__tooltip::before,
+.repo-stats__tooltip::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0 auto;
+  height: 0.5rem;
+}
+.pub-stats__tooltip a,
+.repo-stats__tooltip a {
+  color: var(--accent);
+}
+.pub-stats__info:hover + .pub-stats__tooltip,
+.pub-stats__info:focus + .pub-stats__tooltip,
+.pub-stats__tooltip:hover,
+.pub-stats__tooltip:focus-within,
+.repo-stats__info:hover + .repo-stats__tooltip,
+.repo-stats__info:focus + .repo-stats__tooltip,
+.repo-stats__tooltip:hover,
+.repo-stats__tooltip:focus-within {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+// Three short numbers stay on one row at every width — wrapping them cost three
+// stacked rows on a phone for no gain in legibility.
+// The margin used to come from the meta paragraph that sat here; with that gone
+// the grid has to carry its own separation from the head.
+.pub-stats__grid,
+.repo-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+}
+// Flat in the sense of short, not bare: the box stays, but label and number sit
+// on ONE baseline instead of stacked, which is what was making each tile twice
+// as tall as the text it held. flex-wrap is the escape hatch — on a narrow phone
+// column "Contributors 2" drops the number to a second line rather than
+// overflowing the box.
+.pub-stats__item,
+.repo-stats__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 0.6rem;
+  margin: 0;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.pub-stats__label,
+.repo-stats__label {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.68rem, 2.4vw, 0.78rem);
+}
+// No top margin: the label is beside the number now, not above it, so the old
+// stacking gap would only push the row off its own baseline.
+.pub-stats__value,
+.repo-stats__value {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.12rem;
+  color: var(--ink);
+}
+
+// The per-repo `.repo-list` that used to sit under the aggregate tiles is gone:
+// each repo is now a "Code" chip on its own paper, so the list was the same four
+// names twice on one page.
+
+// Year-over-year citation columns. One series, so one hue (--accent) and no
+// legend; columns touch so their bottom borders form a single baseline, and the
+// air between bars comes from the bar being narrower than its column.
+.pub-chart {
+  margin: 0.7rem 0 0;
+}
+// Phone-only control. At desktop width the chart is always open and the label is
+// dropped entirely: years along the bottom, counts above the bars, one series —
+// a caption there is telling the reader something the chart already says.
+// Hiding a <summary> normally traps a disclosure shut, which is fine only
+// because the markup ships `open` and the script never closes it above this
+// breakpoint. Keep the two in step; see _includes/js/chart-collapse.js.
+.pub-chart__summary {
+  width: fit-content;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.pub-chart__summary:hover {
+  color: var(--ink);
+}
+.pub-chart__summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+// The plot carries this gap rather than the summary carrying a bottom margin,
+// so a collapsed chart is exactly the height of its one-line control.
+.pub-chart__disclosure[open] > .pub-chart__plot {
+  margin-top: 0.35rem;
+}
+@media (min-width: 46em) {
+  .pub-chart__summary {
+    display: none;
+  }
+}
+.pub-chart__plot {
+  display: flex;
+  align-items: flex-end;
+}
+.pub-chart__col {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+}
+// padding-top reserves the value-label band: bar heights are a percentage of
+// the content box, so the tallest bar's label rides in the padding instead of
+// pushing the column into the stat grid above.
+.pub-chart__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 78px;
+  padding-top: 1.05rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.pub-chart__bar {
+  flex: 0 0 auto;
+  width: calc(100% - 8px);
+  max-width: 24px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+.pub-chart__value,
+.pub-chart__year {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(0.58rem, 2.1vw, 0.7rem);
+  font-variant-numeric: tabular-nums;
+}
+.pub-chart__value {
+  margin-bottom: 0.2rem;
+}
+.pub-chart__year {
+  margin-top: 0.15rem;
+}
+
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+}
+.pub-filter {
+  // inline-flex + explicit gap: the label/count spacing comes from the gap, not
+  // from whitespace in the markup, so the text can't drift inside the chip.
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--line-strong); // the border IS the control boundary
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.88rem;
+  // Weight is CONSTANT across states on purpose. Bolding only the pressed chip
+  // changes its measured width, which reflows every chip after it — the row
+  // visibly shifts each time you pick a different filter.
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 0.15s var(--ease),
+    border-color 0.15s var(--ease),
+    background-color 0.15s var(--ease);
+}
+.pub-filter:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pub-filter[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+.pub-filter__count {
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+// On the pressed chip the label is already cream-on-terracotta; dimming the
+// count on top of that dropped it to 2.8:1. The pressed chip carries its own
+// emphasis, so the count does not need to recede any further.
+.pub-filter[aria-pressed="true"] .pub-filter__count {
+  opacity: 1;
+}
+
+// Year headings are <h2> (see pub-list.liquid) so the page has real structure.
+// They group the titles beneath them, so they must not be QUIETER than those
+// titles — --muted here inverted the hierarchy.
+.pub-year {
+  // Top margin trimmed to account for the 1.4rem the preceding entry now adds;
+  // the bottom opens up slightly since there is no rule pinning the year to the
+  // first entry under it.
+  margin: 1.9rem 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: var(--h2-section);
+  font-weight: 600;
+  color: var(--ink);
+}
+// No separator rules. Each entry already reads as one block — title, authors,
+// venue, badges — and a hairline between them cut a continuous list into two
+// dozen boxes. Whitespace does the grouping: the gap BETWEEN entries is larger
+// than any gap inside one, which is all the eye needs.
+.pub {
+  padding: 0 0 0.7rem;
+}
+.pub:last-child {
+  padding-bottom: 0;
+}
+// Numbered rows (publications page) reserve a left gutter for the count. The
+// number sits in the margin so titles keep a single flush left edge.
+.pub--numbered {
+  position: relative;
+  padding-left: 2.4rem;
+}
+.pub__num {
+  position: absolute;
+  left: 0;
+  top: 0.16rem; // aligns with the cap height of .pub__title
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+// "Workshop · SYSTOR 2026" — TEXT, not a chip, sharing the row with the chips.
+// Every paper has a venue, so as a chip it was pure furniture: six outlined
+// pills per row meant none of them signalled anything. A chip on this page now
+// means "not every paper has this" — a status, a flag, a link. The venue reads
+// as the metadata line it replaced, just moved inline.
+.pub__venue {
+  margin-right: 0.15rem; // the flex gap alone runs text and chip together
+  color: var(--muted);
+  // Set against the 0.68rem pills, because a pill carries padding/border.
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.pub__kind::after {
+  content: " · ";
+}
+// Under a specific filter every row shares one kind, so printing it nine times
+// says nothing — the pill drops back to "SYSTOR 2026". It only earns its label
+// in the "All" view, which is the one place the list is mixed.
+#pub-list:not([data-filter="all"]) .pub__kind {
+  display: none;
+}
+// The gutter narrows on a phone.
+@media (max-width: 520px) {
+  .pub--numbered {
+    padding-left: 1.5rem;
+  }
+}
+// An <h3> for structure (see pub-item.liquid), but deliberately kept in the
+// sans stack: a page of 21 serif titles at 1.06rem reads as a wall of display
+// type and competes with the serif year headings that group them.
+// The list keeps growing, so the entry type steps DOWN while .pub-year holds
+// its size: the year headings do the scanning work, the entries are detail.
+.pub__title {
+  // Tight to the authors: title + authors are ONE unit (what the paper is and
+  // who wrote it), and the air goes below them, before the venue/links row. An
+  // even 0.28 / 0.1 / 0.35 rhythm made the entry read as three equal facts.
+  margin: 0 0 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 1.043rem; // 0.97rem + 7.5%
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.pub__title a {
+  color: var(--ink);
+}
+.pub__title a:hover {
+  color: var(--accent);
+}
+.pub__authors {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.45;
+}
+// Now carries only a patent's disclosure-review status, which sits BELOW the
+// pill row rather than above it — hence the top margin.
+.pub__meta {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.pub__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  // The one real gap inside an entry — it separates the paper from the facts
+  // about the paper. Still smaller than the 1.4rem BETWEEN entries.
+  margin: 0.2rem 0 0;
+}
+.pub__links .badge {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.68rem;
+}
+.pub__bibtex {
+  margin: 0.7rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+// background/border/padding are already zeroed by `pre code` in _base.scss.
+.pub__bibtex code {
+  font-size: inherit;
+}
+
+// Hidden by the filter script; `hidden` alone loses to `display: flex` etc.
+[hidden] {
+  display: none !important;
+}
+
+// --- 5. Project cards -----------------------------------------------------
+// Projects are grouped (see projects.liquid) because current research and a
+// 2019 robotics competition were competing for attention at identical weight.
+// The group heading carries the distinction; the cards stay uniform.
+.project-group {
+  margin: 1.9rem 0 0;
+}
+.project-group:first-of-type {
+  margin-top: 1.1rem;
+}
+.project-group__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin: 0 0 0.35rem;
+}
+.project-group__head h2 {
+  margin: 0;
+  font-size: var(--h2-section);
+}
+// Rule that fills whatever space the heading leaves, so the groups read as
+// bands down the page rather than as three unrelated card grids.
+.project-group__head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.project-group__note {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+// The group set w/ `highlight: true` in _config.yml is set as a tinted panel.
+.project-group--featured {
+  padding: 0.9rem 1rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg));
+}
+// The panel already supplies the separation the rule was drawing.
+.project-group--featured .project-group__head::after {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+@media (max-width: 560px) {
+  .project-group--featured {
+    padding: 1.1rem 0 0;
+    border: 0;
+    border-top: 2px solid var(--accent);
+    border-radius: 0;
+    background: none;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px var(--shadow);
+  text-decoration: none;
+}
+.card__media {
+  aspect-ratio: 16 / 10;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Cover drawn in CSS for projects with no image file. The monogram sits on a
+// warm gradient whose hue is nudged per card via --i (set inline by the
+// include), so a grid of generated covers reads as a set, not a repeat.
+.card__media--generated {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(
+      circle at 30% 25%,
+      color-mix(in srgb, var(--accent) 34%, var(--card)),
+      var(--card) 70%
+    ),
+    var(--card);
+  filter: hue-rotate(calc(var(--i, 0) * 14deg));
+}
+.card__media--generated span {
+  font-family: var(--font-serif);
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+  opacity: 0.9;
+}
+// One vertical rhythm for the whole card: title, topics, blurb are spaced by a
+// single step, so nothing inside a card needs its own margin reasoning.
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.7rem 0.8rem 0.75rem;
+}
+.card__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+// The description is a caption under the title, not body copy: it keeps the
+// page's 1.65 line-height away so two lines of blurb do not out-measure the
+// title they belong to. Clamped rather than truncated in Liquid so the cut
+// lands on a rendered line, never mid-word.
+.card__desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.855rem;
+  line-height: 1.45;
+}
+
+// Topic chips: a qualifier on the title, so they sit directly under it. Capped
+// at three by the include, and kept small enough to stay subordinate to both
+// the title above and the blurb below.
+.card__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+// `margin: 0` is load-bearing: the global `li` rule in _base.scss adds 0.25rem
+// top and bottom, which on a chip row reads as a stray half-line of air.
+.topic {
+  margin: 0;
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+// Same chips, used as a topic line under the title on a project's own page.
+.page-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.page-topics .topic {
+  background: var(--card);
+  font-size: 0.7rem;
+}
+
+// --- 6. Figures (project markdown) ---------------------------------------
+// One or more images side by side, wrapping on narrow screens.
+.figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.figs img,
+.split img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.caption {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+// Prose on one side, a figure on the other; stacks below 640px.
+.split {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin: 1.5rem 0;
+}
+.split .caption {
+  margin: 0.5rem 0 0;
+}
+@media (max-width: 640px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- 7. CV ----------------------------------------------------------------
+.cv-download {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2rem;
+}
+.cv-block {
+  margin: 2.2rem 0;
+}
+// Section headings across the site sit on ONE scale. `.cv-block > h2` and
+// `.pub-year` both used to hardcode their own size (1.4 / 1.35rem) against a
+// base h2 of up to 1.9rem, so "section heading" meant three different sizes
+// depending on the page. --h2-section is the shared step for headings that
+// label a dense list rather than open a page section.
+.cv-block > h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--h2-section);
+}
+.cv-map {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.5rem;
+}
+.cv-map dt {
+  color: var(--muted);
+}
+.cv-map dd {
+  margin: 0;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+.timeline__item {
+  position: relative;
+  padding: 0 0 1.6rem 0.6rem;
+}
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.4rem - 6px);
+  top: 0.45rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.timeline__title {
+  margin: 0;
+  font-weight: 600;
+}
+.timeline__year {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.timeline__desc {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+// --- 8. Code blocks -------------------------------------------------------
+div.highlight,
+figure.highlight {
+  position: relative;
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.highlight pre,
+.prose > pre {
+  padding: 1rem 1.1rem;
+  background: var(--card);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+// Inside a .highlight wrapper the border and radius are on the wrapper. A bare
+// <pre> in prose (no Rouge wrapper) has to draw its own.
+.highlight pre {
+  margin: 0;
+}
+.prose > pre {
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: opacity 0.15s var(--ease);
+}
+// Reveal-on-hover ONLY where hover exists. Gating visibility on :hover alone
+// left the button permanently invisible on touch devices — i.e. unusable on
+// exactly the project pages that are mostly code.
+@media (hover: hover) {
+  .copy-btn {
+    opacity: 0;
+  }
+  div.highlight:hover .copy-btn,
+  figure.highlight:hover .copy-btn,
+  .copy-btn:focus-visible {
+    opacity: 1;
+  }
+}
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

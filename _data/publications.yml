@@ -1,0 +1,214 @@
+# Publications — hand-maintained. Highlight your own name with <b>…</b>.
+#   type      : journal | preprint | proceedings | thesis
+#               This decides the filter bucket on /publications/.
+#   venue     : the full reference (journal, volume, article number). NOT printed
+#               on the page — it is the hover title on the venue label.
+#   short     : what the venue label shows, e.g. "Phys. Rev. D" → "Journal · Phys. Rev. D 2026".
+#   selected  : surfaces the paper on the home page
+#   status    : e.g. "Under review" — renders as its own badge
+#   tags      : extra badges, hand-set per entry (e.g. tags: ["Most cited"])
+#   arxiv     : arXiv ID (no "arXiv:" prefix). Renders an arXiv chip, and is the
+#               key used to look up the paper's INSPIRE citation count.
+#   doi       : renders a DOI chip linking to https://doi.org/<doi>
+#   url       : where the title links (defaults to the DOI, then arXiv)
+#   code      : repo URL; renders a "Code" chip if present
+#   bibtex    : shown in a collapsible, copyable block on the publications page
+# The order of this file IS the order on the page — nothing sorts it. Keep
+# entries grouped by year (newest first) so each year heading appears once.
+
+# ===== 2026 =====
+- title: "8-type electric flux tube solutions in SU(3) gauge theory"
+  authors: "<b>Jude Pereira</b>"
+  venue: "arXiv:2610.29087"
+  short: "arXiv"
+  year: 2026
+  type: "preprint"
+  arxiv: "2610.29087"
+  bibtex: |
+    @article{Pereira:2026eight,
+      author        = {Pereira, Jude},
+      title         = {{8-type electric flux tube solutions in SU(3) gauge theory}},
+      eprint        = {2610.29087},
+      archivePrefix = {arXiv},
+      year          = {2026}
+    }
+
+- title: "Electric flux tube solutions in SU(3) gauge theory"
+  authors: "<b>Jude Pereira</b>, Tanmay Vachaspati"
+  venue: "Physical Review D 113, 076018 (2026)"
+  short: "Phys. Rev. D"
+  year: 2026
+  type: "journal"
+  selected: true
+  arxiv: "2509.03814"
+  doi: "10.1103/gsxp-xp8z"
+  bibtex: |
+    @article{Pereira:2025su3,
+      author        = {Pereira, Jude and Vachaspati, Tanmay},
+      title         = {{Electric flux tube solutions in SU(3) gauge theory}},
+      journal       = {Phys. Rev. D},
+      volume        = {113},
+      number        = {7},
+      pages         = {076018},
+      year          = {2026},
+      doi           = {10.1103/gsxp-xp8z},
+      eprint        = {2509.03814},
+      archivePrefix = {arXiv}
+    }
+
+# ===== 2025 =====
+- title: "Quantum uncertainty in the area of a black hole"
+  authors: "Maulik Parikh, <b>Jude Pereira</b>"
+  venue: "Journal of High Energy Physics 09 (2025) 137"
+  short: "JHEP"
+  year: 2025
+  type: "journal"
+  selected: true
+  arxiv: "2412.21160"
+  doi: "10.1007/JHEP09(2025)137"
+  bibtex: |
+    @article{Parikh:2024area,
+      author        = {Parikh, Maulik and Pereira, Jude},
+      title         = {{Quantum uncertainty in the area of a black hole}},
+      journal       = {JHEP},
+      volume        = {09},
+      pages         = {137},
+      year          = {2025},
+      doi           = {10.1007/JHEP09(2025)137},
+      eprint        = {2412.21160},
+      archivePrefix = {arXiv}
+    }
+
+- title: "Soft hair on Schwarzschild: a wrinkle in Birkhoff's theorem"
+  authors: "Chethan Krishnan, <b>Jude Pereira</b>"
+  venue: "Journal of High Energy Physics 08 (2025) 033"
+  short: "JHEP"
+  year: 2025
+  type: "journal"
+  arxiv: "2304.01607"
+  doi: "10.1007/JHEP08(2025)033"
+  bibtex: |
+    @article{Krishnan:2023birkhoff,
+      author        = {Krishnan, Chethan and Pereira, Jude},
+      title         = {{Soft hair on Schwarzschild: a wrinkle in Birkhoff's theorem}},
+      journal       = {JHEP},
+      volume        = {08},
+      pages         = {033},
+      year          = {2025},
+      doi           = {10.1007/JHEP08(2025)033},
+      eprint        = {2304.01607},
+      archivePrefix = {arXiv}
+    }
+
+- title: "Perturbative stability of non-Abelian electric field solutions"
+  authors: "<b>Jude Pereira</b>, Tanmay Vachaspati"
+  venue: "Physical Review D 111, 056022 (2025)"
+  short: "Phys. Rev. D"
+  year: 2025
+  type: "journal"
+  arxiv: "2412.05458"
+  doi: "10.1103/PhysRevD.111.056022"
+  bibtex: |
+    @article{Pereira:2024stability,
+      author        = {Pereira, Jude and Vachaspati, Tanmay},
+      title         = {{Perturbative stability of non-Abelian electric field solutions}},
+      journal       = {Phys. Rev. D},
+      volume        = {111},
+      pages         = {056022},
+      year          = {2025},
+      doi           = {10.1103/PhysRevD.111.056022},
+      eprint        = {2412.05458},
+      archivePrefix = {arXiv}
+    }
+
+# ===== 2023 =====
+- title: "Charges for Hypertranslations and Hyperrotations"
+  authors: "Chethan Krishnan, <b>Jude Pereira</b>"
+  venue: "arXiv:2301.04415"
+  short: "arXiv"
+  year: 2023
+  type: "preprint"
+  arxiv: "2301.04415"
+  bibtex: |
+    @article{Krishnan:2023charges,
+      author        = {Krishnan, Chethan and Pereira, Jude},
+      title         = {{Charges for Hypertranslations and Hyperrotations}},
+      eprint        = {2301.04415},
+      archivePrefix = {arXiv},
+      year          = {2023}
+    }
+
+# ===== 2022 =====
+- title: "Stability analysis of non-Abelian electric fields"
+  authors: "<b>Jude Pereira</b>, Tanmay Vachaspati"
+  venue: "Physical Review D 106, 096019 (2022)"
+  short: "Phys. Rev. D"
+  year: 2022
+  type: "journal"
+  arxiv: "2207.05102"
+  doi: "10.1103/PhysRevD.106.096019"
+  bibtex: |
+    @article{Pereira:2022electric,
+      author        = {Pereira, Jude and Vachaspati, Tanmay},
+      title         = {{Stability analysis of non-Abelian electric fields}},
+      journal       = {Phys. Rev. D},
+      volume        = {106},
+      number        = {9},
+      pages         = {096019},
+      year          = {2022},
+      doi           = {10.1103/PhysRevD.106.096019},
+      eprint        = {2207.05102},
+      archivePrefix = {arXiv}
+    }
+
+- title: "Hypertranslations and Hyperrotations"
+  authors: "Chethan Krishnan, <b>Jude Pereira</b>"
+  venue: "arXiv:2205.01422"
+  short: "arXiv"
+  year: 2022
+  type: "preprint"
+  arxiv: "2205.01422"
+  bibtex: |
+    @article{Krishnan:2022hyper,
+      author        = {Krishnan, Chethan and Pereira, Jude},
+      title         = {{Hypertranslations and Hyperrotations}},
+      eprint        = {2205.01422},
+      archivePrefix = {arXiv},
+      year          = {2022}
+    }
+
+# ===== 2021 =====
+- title: "A New Gauge for Asymptotically Flat Spacetime"
+  authors: "Chethan Krishnan, <b>Jude Pereira</b>"
+  venue: "arXiv:2112.11440"
+  short: "arXiv"
+  year: 2021
+  type: "preprint"
+  arxiv: "2112.11440"
+  bibtex: |
+    @article{Krishnan:2021gauge,
+      author        = {Krishnan, Chethan and Pereira, Jude},
+      title         = {{A New Gauge for Asymptotically Flat Spacetime}},
+      eprint        = {2112.11440},
+      archivePrefix = {arXiv},
+      year          = {2021}
+    }
+
+# ===== 2020 =====
+- title: "Page Curve and the Information Paradox in Flat Space"
+  authors: "Chethan Krishnan, Vaishnavi Patil, <b>Jude Pereira</b>"
+  venue: "arXiv:2005.02993"
+  short: "arXiv"
+  year: 2020
+  type: "preprint"
+  selected: true
+  tags: ["Most cited"]
+  arxiv: "2005.02993"
+  bibtex: |
+    @article{Krishnan:2020page,
+      author        = {Krishnan, Chethan and Patil, Vaishnavi and Pereira, Jude},
+      title         = {{Page Curve and the Information Paradox in Flat Space}},
+      eprint        = {2005.02993},
+      archivePrefix = {arXiv},
+      year          = {2020}
+    }

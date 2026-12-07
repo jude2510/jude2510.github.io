@@ -1,0 +1,9 @@
+# Social links rendered by _includes/social.liquid as inline SVGs.
+# Order here is the order shown.
+#
+# `action:` renders an entry as a labelled pill instead of icon-only.
+- { name: email,          icon: email,    url: "mailto:jude.pereira@asu.edu", action: "Email me" }
+- { name: LinkedIn,       icon: linkedin, url: "https://www.linkedin.com/in/judepereira25/", action: "LinkedIn" }
+- { name: GitHub,         icon: github,   url: "https://github.com/jude2510", action: "GitHub" }
+- { name: Google Scholar, icon: scholar,  url: "https://scholar.google.com/citations?user=YKbuCuUAAAAJ" }
+- { name: INSPIRE-HEP,    icon: inspire,  url: "https://inspirehep.net/authors/1794695" }

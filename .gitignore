@@ -1,0 +1,16 @@
+# Jekyll build output and caches
+_site
+.jekyll-cache
+.jekyll-metadata
+.sass-cache
+Gemfile.lock
+.bundle
+vendor
+
+# Fetched fresh by .github/scripts/fetch_inspire_stats.py on every deploy.
+_data/inspire_stats.yml
+
+# Editor / OS
+.DS_store
+.idea
+.ruby-version

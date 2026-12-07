@@ -1,0 +1,109 @@
+---
+layout: default
+---
+{%- comment -%}
+  Home-page order is deliberate and reads top-to-bottom as an argument:
+
+    identity  → who this is
+    thesis    → what they work on, scannable
+    proof     → why you should keep reading
+    substance → what the work actually asks - research threads
+    evidence  → the receipts - selected projects (featured: true)
+    new(s)    → that it is still happening
+    onward    → where to go next
+{%- endcomment -%}
+<section class="home-hero">
+  <div class="home-hero__head{% if site.photo %} home-hero__head--photo{% endif %}">
+    {%- if site.photo %}
+    <img class="home-hero__photo" src="{{ site.photo | relative_url }}" alt="Portrait of {{ site.title }}" width="800" height="800" fetchpriority="high">
+    {%- endif %}
+    <div class="home-hero__intro">
+      <p class="eyebrow">{{ site.eyebrow }}</p>
+      <h1>{{ site.title }}</h1>
+      <p class="home-hero__lead">{{ page.hero | default: site.subtitle }}</p>
+    </div>
+  </div>
+
+  <ul class="research-areas" aria-label="Research areas">
+    {%- for area in site.research_areas -%}<li>{{ area }}</li>{%- endfor -%}
+  </ul>
+
+  <div class="bio">{{ content }}</div>
+  {% include social.liquid %}
+</section>
+
+<ul class="highlights" aria-label="Highlights">
+  {%- for h in site.data.highlights -%}
+  <li class="highlights__item">
+    <span class="highlights__label">{{ h.label }}</span>
+    <span class="highlights__detail">{{ h.detail }}</span>
+  </li>
+  {%- endfor -%}
+</ul>
+
+<section class="section">
+  <div class="section__head">
+    <h2>What I Work On</h2>
+    <a href="{{ '/projects/' | relative_url }}">the work →</a>
+  </div>
+  <div class="threads">
+    {%- for t in site.data.research -%}
+    <article class="thread">
+      <span class="thread__icon" aria-hidden="true">{% include icon.liquid name=t.icon %}</span>
+      <div class="thread__body">
+        <h3 class="thread__name">{{ t.name }}</h3>
+        <p class="thread__q">{{ t.question }}</p>
+      </div>
+      <ul class="thread__evidence">
+        {%- for e in t.evidence -%}<li>{{ e }}</li>{%- endfor -%}
+      </ul>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>
+
+{%- assign featured = site.projects | where: 'featured', true | sort: 'importance' -%}
+{%- if featured.size > 0 -%}
+<section class="section">
+  <div class="section__head">
+    <h2>Selected Projects</h2>
+    <a href="{{ '/projects/' | relative_url }}">all projects →</a>
+  </div>
+  <div class="cards">
+    {%- for project in featured -%}
+      {% include project-card.liquid project=project index=forloop.index0 %}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<section class="section">
+  <div class="section__head">
+    <h2>Recent news</h2>
+    <a href="{{ '/news/' | relative_url }}">all news →</a>
+  </div>
+  {% include news-list.liquid limit=5 %}
+</section>
+
+<section class="section">
+  <div class="section__head">
+    <h2>Explore</h2>
+  </div>
+  <nav class="quicklinks" aria-label="Explore the site">
+    <a class="quicklink" href="{{ '/projects/' | relative_url }}">
+      {% include icon.liquid name="grid" %}
+      <span class="quicklink__title">Projects</span>
+      <span class="quicklink__desc">Quant, AI &amp; physics work</span>
+    </a>
+    <a class="quicklink" href="{{ '/cv/' | relative_url }}">
+      {% include icon.liquid name="file" %}
+      <span class="quicklink__title">CV</span>
+      <span class="quicklink__desc">Experience, skills &amp; résumé</span>
+    </a>
+    <a class="quicklink" href="{{ '/publications/' | relative_url }}">
+      {% include icon.liquid name="doc" %}
+      <span class="quicklink__title">Publications</span>
+      <span class="quicklink__desc">Physics papers &amp; citations</span>
+    </a>
+  </nav>
+</section>

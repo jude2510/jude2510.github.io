@@ -1,0 +1,49 @@
+# "What I Work On" — the featured block on the home page (_layouts/home.liquid).
+#
+# Each entry:
+#   name     : the thread, in the fewest words that are still accurate
+#   question : what the work is ASKING, written as a question
+#   evidence : 2-4 short proof points — places, methods, outputs. Scanned, not read.
+#   icon     : a name from _includes/icon.liquid
+#
+# Order is the order on the page.
+
+- name: Quantitative Research & Backtesting
+  question: >
+    Does a strategy's edge survive transaction costs, real market data, and an
+    honest evaluation?
+  icon: chart
+  evidence:
+    - Backtesting engine · Fennel
+    - Transaction-cost modeling
+    - Sharpe · Sortino · drawdown APIs
+
+- name: LLM Agents & AI Engineering
+  question: >
+    What does it take for LLM agents to write, run, and explain quantitative
+    work reliably enough to put in front of users?
+  icon: sparkle
+  evidence:
+    - Agentic Backtester
+    - Bedrock AgentCore · MCP
+    - PydanticAI · OpenTelemetry
+
+- name: Pricing, Hedging & Risk with Deep Learning
+  question: >
+    Where do learned models beat the textbook ones for hedging options,
+    modeling volatility, and catching fraud?
+  icon: layers
+  evidence:
+    - Deep hedging · Heston
+    - Local vol · top project
+    - Fraud detection · 1st prize
+
+- name: Theoretical Physics
+  question: >
+    Ph.D. research: what new solutions do the equations of gauge theory and
+    gravity allow, and how much does a black hole's horizon fluctuate?
+  icon: fluxtube
+  evidence:
+    - 10 papers · PRD · JHEP
+    - Cambridge Part III
+    - Simulations on HPC

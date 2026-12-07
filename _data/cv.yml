@@ -1,0 +1,209 @@
+# CV — hand-maintained, rendered by _layouts/cv.liquid.
+# Section types: map | time_table | nested_list | list
+# Keep in sync with assets/pdf/Jude_Pereira_CV.pdf.
+
+- title: General Information
+  type: map
+  contents:
+    - name: Name
+      value: Jude Pereira
+    - name: Current role
+      value: 'Quantitative Research / AI Engineer Intern, <a href="https://fennel.com" target="_blank" rel="noopener">Fennel Markets</a>'
+    - name: Education
+      value: Ph.D. candidate in Physics, Arizona State University (expected Spring 2027)
+    - name: Location
+      value: Tempe, Arizona (open to relocation)
+    - name: Email
+      value: '<a href="mailto:jude.pereira@asu.edu">jude.pereira@asu.edu</a>'
+
+- title: Interests
+  type: list
+  contents:
+    - '<b>Quant research & AI:</b> Systematic strategy research and backtesting, transaction-cost modeling, portfolio analytics, derivatives pricing and hedging, volatility modeling, deep learning, and LLM agents in production.'
+    - '<b>Theoretical physics:</b> Classical solutions and stability in non-Abelian gauge theory; quantum fluctuations of black-hole horizons; asymptotic symmetries of flat spacetime; numerical simulation of topological defects.'
+
+- title: Experience
+  type: time_table
+  contents:
+    - title: Quantitative Research / AI Engineer Intern — Fennel Markets
+      institution: Remote, USA
+      year: May 2026 - Present
+      description:
+        - 'Built production public API endpoints for portfolio performance analytics (TWRR, Sharpe and Sortino ratios, alpha, beta, maximum drawdown) and a backtesting engine with five trading strategies and transaction-cost modeling.'
+        - 'Shipped personalized insight cards for the AI portfolio feed and multi-account Wealth Hub using FactSet market data; instrumented the PydanticAI agent on Bedrock AgentCore with OpenTelemetry and Datadog for per-user tracing.'
+        - 'Built the in-house referral program on Stripe and DynamoDB, from vendor evaluation to production, and the backend for the Sharely partner integration.'
+    - title: Graduate Research and Teaching Assistant — Arizona State University
+      institution: Department of Physics · Tempe, Arizona
+      year: Aug 2021 - Present
+      description:
+        - 'Found new solutions to the Yang–Mills equations and proved their stability, resulting in three Physical Review D papers.'
+        - 'Computed quantum gravitational fluctuations of black-hole horizons and showed they are far larger than the Planck scale.'
+        - 'Teaching assistant for 20 university courses over five years.'
+
+- title: Selected Projects
+  type: time_table
+  contents:
+    - title: '<a href="/projects/agentic-backtester/">Agentic Backtester</a>'
+      institution: Personal project · Amazon Bedrock AgentCore, PydanticAI, AWS CDK
+      description: 'Public web app where LLM agents turn a plain-English strategy into Backtrader code, backtest it on real market data, and report the results. Replaced an LLM orchestrator with a fixed pipeline (under a minute per backtest, 88% fewer input tokens) and added sandboxing, a market-data pipeline, and cost controls.'
+    - title: '<a href="/projects/deep-hedging/">Deep Hedging</a>'
+      institution: The Erdős Institute Quant Finance Boot Camp
+      year: May 2026 - Jul 2026
+      description: 'Neural-network hedging on simulated Black–Scholes, Markov-switching, and Heston paths, optimizing CVaR and entropic risk under transaction costs; cut mean P&L loss by 53% versus Black–Scholes delta at 1% costs.'
+    - title: '<a href="/projects/price-with-a-smile/">Price with a Smile: Local Volatility Surface & Backtest</a>'
+      institution: The Erdős Institute Quant Finance Boot Camp · Top project
+      year: Aug 2025 - Nov 2025
+      description: 'Arbitrage-free option surface, Dupire local volatility, and Crank–Nicolson PDE pricing on real SPX options; HPC cut a monthly backtest from 5 hours to 12 minutes.'
+    - title: '<a href="/projects/fraud-detection/">Fraud Detection with Deep Learning</a>'
+      institution: The Erdős Institute Deep Learning Boot Camp · First prize
+      year: May 2025 - Aug 2025
+      description: 'Led a team of five building an unsupervised autoencoder for card fraud: 0.802 ROC-AUC, 71.8% recall, and 34.6% precision, beating statistical and ML baselines.'
+
+- title: Skills
+  type: map
+  contents:
+    - name: Programming
+      value: Python, SQL, Julia, R, Fortran, MATLAB, LaTeX, Git
+    - name: Quant finance
+      value: 'Backtesting, systematic strategy and signal research, execution- and transaction-cost analysis, portfolio analytics, Black–Scholes–Merton, Greeks and hedging, local (Dupire) and stochastic (Heston) volatility, interest-rate models, derivatives pricing, VaR and CVaR, portfolio optimization, CAPM'
+    - name: ML & AI
+      value: 'Bayesian inference, regression, CNNs, RNNs/LSTMs, VAEs, transformers (KV caching, attention variants, RoPE, mixture of experts, LoRA fine-tuning, fast decoding), diffusion models, reinforcement learning, multi-agent systems, LLM agents and tool use, LLM evaluation'
+    - name: Cloud & backend
+      value: 'AWS (Lambda, DynamoDB, Bedrock, AgentCore, SageMaker), Terraform, PostgreSQL, GraphQL, Protocol Buffers, OpenAPI, FastAPI, Pydantic'
+    - name: Libraries
+      value: NumPy, SciPy, pandas, Matplotlib, scikit-learn, PyTorch, TensorFlow
+    - name: Scientific computing
+      value: 'Numerical integration (RK4), mesh-based simulations, PDE solvers (Crank–Nicolson), HPC on the ASU Sol supercomputer with Slurm job arrays and parameter sweeps'
+
+- title: Education
+  type: time_table
+  contents:
+    - title: Ph.D. in Physics
+      institution: Arizona State University · Advisor - Prof. Tanmay Vachaspati
+      year: 2021 - 2027 (expected)
+      description:
+        - 'GPA: <b>3.93</b> / 4.00.'
+        - 'Coursework includes Quantum Field Theory, General Relativity, Statistical Physics, Cosmology, Bayesian Statistics, Machine Learning, Deep Learning, and Advanced Deep Learning.'
+    - title: Master of Advanced Study in Applied Mathematics (Part III)
+      institution: University of Cambridge, St. Edmund's College · Cambridge Trust Scholar
+      year: 2018 - 2019
+      description:
+        - 'Pass with Merit.'
+        - 'Courses on Quantum Field Theory, General Relativity, String Theory, Black Holes, Advanced Cosmology, Statistical Field Theory, and Quantum Information.'
+    - title: B.Tech. in Engineering Physics
+      institution: National Institute of Technology Calicut, India
+      year: 2014 - 2018
+      description:
+        - 'GPA: <b>9.19</b> / 10.'
+
+- title: Honors and Awards
+  type: time_table
+  contents:
+    - title: 'Top Project, The Erdős Institute Quantitative Finance Boot Camp — <a href="https://www.erdosinstitute.org/certificates/fall-2025/quant-finance-boot-camp/jude-pereira/22f7e94f-62be-49ba-b962-7caea3c96bc3" target="_blank" rel="noopener">certificate</a>'
+      year: Fall 2025
+    - title: 'First Prize, The Erdős Institute Deep Learning Boot Camp — <a href="https://www.erdosinstitute.org/certificates/summer-2025/deep-learning-boot-camp/jude-pereira/c28e1241-92a0-4940-9731-483fec9144c3" target="_blank" rel="noopener">certificate</a>'
+      year: Summer 2025
+    - title: Graduate College Completion Fellowship, Arizona State University
+      year: 2026 - 2027
+    - title: Physics Milestone Completion Award, ASU Department of Physics
+      year: Spring 2025, Spring 2026, Fall 2026
+    - title: Physics Graduate Accomplishment Award, ASU Department of Physics
+      year: 2025
+    - title: Summer University Graduate Fellowship, ASU Department of Physics
+      year: 2022, 2023, 2024
+    - title: Selected participant, Theoretical Advanced Study Institute (TASI), University of Colorado Boulder
+      year: 2023
+    - title: Peter Kishor Chand Anand Cambridge Scholarship, Cambridge Trust
+      year: 2018
+
+- title: Physics Research Projects
+  type: time_table
+  contents:
+    - title: Numerical evolution and fragmentation of relativistic domain walls
+      institution: ASU · with Prof. Tanmay Vachaspati
+      year: Jul 2026 - Present
+      description: 'Python framework for Nambu–Goto domain walls on triangulated meshes with RK4 integration and computational topology, run on the ASU Sol supercomputer.'
+    - title: Quantum uncertainty of the black hole horizon
+      institution: ASU · with Prof. Maulik Parikh
+      year: Aug 2022 - Present
+      description: 'Computed the quantum gravitational uncertainty in horizon area; now evaluating the uncertainty in the horizon radius.'
+    - title: Flux tubes in non-Abelian gauge theories
+      institution: ASU · with Prof. Tanmay Vachaspati
+      year: May 2022 - Present
+      description: 'Constructing electric flux tube solutions in classical non-Abelian gauge theory and analyzing their stability.'
+    - title: Double null gauge for flat space holography
+      institution: Remote collaboration with Prof. Chethan Krishnan, IISc Bangalore
+      year: Jun 2020 - Apr 2023
+      description: 'Developed a double null gauge for asymptotically flat spacetime and found new asymptotic symmetries beyond supertranslations and superrotations.'
+
+- title: Conferences and Talks
+  type: time_table
+  contents:
+    - title: The Geometry of Machine Learning
+      institution: Center of Mathematical Sciences and Applications, Harvard University
+      year: Sep 2025
+    - title: 'Unexciting solutions in exciting theories (Grad2Grad talk)'
+      institution: Arizona State University
+      year: Apr 2025
+    - title: New Gravitational Null Memories
+      institution: Southwest Strings 2025, Utah State University
+      year: Apr 2025
+    - title: 'A Double Null Approach to Flat Space Holography (invited talk)'
+      institution: University of Texas at Austin
+      year: Oct 2024
+    - title: Exciting Solutions in Unexciting Backgrounds
+      institution: APS Four Corners Meeting 2024, Northern Arizona University
+      year: Oct 2024
+    - title: Quantum Width of the Black Hole Horizon
+      institution: Pacific Coast Gravity Meeting 2024, UC Santa Barbara
+      year: Mar 2024
+    - title: Quantum Width of the Black Hole Horizon
+      institution: Southwest Strings 2024, Texas A&M University
+      year: Mar 2024
+    - title: Celestial Holography Kickoff Workshop
+      institution: Harvard University
+      year: Oct 2023
+    - title: Gong show talk
+      institution: Strings 2023, Perimeter Institute for Theoretical Physics
+      year: Jul 2023
+    - title: Old Schwarzschild in a New Bottle
+      institution: Pacific Coast Gravity Meeting 2023, Caltech
+      year: Apr 2023
+    - title: Old Schwarzschild in a New Bottle
+      institution: Southwest Strings Meeting 2023, University of Arizona
+      year: Mar 2023
+    - title: Stability analysis of non-Abelian electric fields
+      institution: APS Four Corners Meeting 2022, University of New Mexico
+      year: Oct 2022
+    - title: A New Gauge for Flat Space
+      institution: Southwest Strings Meeting 2022, UT Austin
+      year: Apr 2022
+    - title: A New Gauge for Flat Space
+      institution: Pacific Coast Gravity Meeting 2022, UC Davis
+      year: Mar 2022
+
+- title: Teaching
+  type: time_table
+  contents:
+    - title: Math Methods for Physics I (PHY 202) and II (PHY 302)
+      institution: Arizona State University
+      year: Fall 2024 - Spring 2026
+    - title: University Physics Lab with Python, for physics majors (PHY 122)
+      institution: Arizona State University
+      year: Fall 2023 - Spring 2024
+    - title: Programming for Physicists with Python (PHY 202)
+      institution: Arizona State University
+      year: Summer 2022
+    - title: University Physics Lab, for engineering majors (PHY 122)
+      institution: Arizona State University
+      year: Fall 2021 - Spring 2023
+
+- title: Certifications
+  type: list
+  contents:
+    - 'Quantitative Finance Boot Camp, The Erdős Institute (2025–26)'
+    - 'Deep Learning Boot Camp, The Erdős Institute (2025)'
+    - '<a href="https://coursera.org/verify/X8EYWCWVZFQG" target="_blank" rel="noopener">Financial Engineering and Risk Management</a> (Coursera)'
+    - '<a href="https://coursera.org/verify/0UY5FRO1MVHR" target="_blank" rel="noopener">Pricing Options with Mathematical Models</a> (Coursera)'
+    - '<a href="https://coursera.org/verify/specialization/4YPZFOG7VPX1" target="_blank" rel="noopener">Deep Learning Specialization</a> (Coursera)'
+    - 'AWS Cloud Practitioner Essentials'

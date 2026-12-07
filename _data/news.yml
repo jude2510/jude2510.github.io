@@ -1,0 +1,46 @@
+# Site news — hand-maintained.
+# Each entry:
+#   date : YYYY-MM-DD  (used for sorting; shown as month + year)
+#   day  : optional, true → show the full date instead of month + year
+#   text : markdown allowed (links, **bold**)
+#   link : optional URL → renders a small "→" at the end
+# Newest-first here is just for readability; the template sorts by date.
+
+- date: 2026-10-01
+  text: 'New preprint: "[8-type electric flux tube solutions in SU(3) gauge theory](https://arxiv.org/abs/2610.29087)".'
+
+- date: 2026-08-15
+  text: 'Awarded the ASU Graduate College Completion Fellowship for 2026–27.'
+
+- date: 2026-07-01
+  text: 'Started simulating the fragmentation of relativistic domain walls on ASU''s Sol supercomputer.'
+
+- date: 2026-05-15
+  text: 'Joined [Fennel Markets](https://fennel.com) as a Quantitative Research / AI Engineer Intern.'
+
+- date: 2026-04-01
+  text: '"[Electric flux tube solutions in SU(3) gauge theory](https://doi.org/10.1103/gsxp-xp8z)", with Tanmay Vachaspati, published in *Physical Review D*.'
+
+- date: 2025-11-15
+  text: '"Price with a Smile", my local-volatility surface and backtest, won top project in The Erdős Institute''s Fall 2025 Quant Finance Boot Camp.'
+
+- date: 2025-09-15
+  text: '"[Quantum uncertainty in the area of a black hole](https://doi.org/10.1007/JHEP09(2025)137)", with Maulik Parikh, published in *JHEP*.'
+
+- date: 2025-08-20
+  text: 'Our fraud-detection project won first prize in The Erdős Institute''s Summer 2025 Deep Learning Boot Camp.'
+
+- date: 2025-08-10
+  text: '"[Soft hair on Schwarzschild: a wrinkle in Birkhoff''s theorem](https://doi.org/10.1007/JHEP08(2025)033)", with Chethan Krishnan, published in *JHEP*.'
+
+- date: 2025-04-01
+  text: 'Spoke on new gravitational null memories at Southwest Strings 2025, Utah State University.'
+
+- date: 2025-03-15
+  text: '"[Perturbative stability of non-Abelian electric field solutions](https://doi.org/10.1103/PhysRevD.111.056022)", with Tanmay Vachaspati, published in *Physical Review D*.'
+
+- date: 2023-06-15
+  text: 'Attended the Theoretical Advanced Study Institute (TASI) 2023 summer school at the University of Colorado Boulder.'
+
+- date: 2021-08-15
+  text: 'Started my Ph.D. in physics at Arizona State University.'

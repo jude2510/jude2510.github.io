@@ -1,0 +1,115 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {%- if page.title and page.permalink != '/' -%}
+    {%- assign page_title = page.title | append: ' · ' | append: site.title -%}
+  {%- else -%}
+    {%- assign page_title = site.title | append: ' — ' | append: site.subtitle -%}
+  {%- endif -%}
+  <title>{{ page_title }}</title>
+
+  {%- assign desc = page.description | default: site.description | strip_newlines -%}
+  <meta name="description" content="{{ desc | strip_html | truncate: 200 }}">
+  <meta name="author" content="{{ site.title }}">
+  {%- if site.keywords %}<meta name="keywords" content="{{ site.keywords }}">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {%- if page.noindex -%}<meta name="robots" content="noindex, nofollow">{%- endif -%}
+
+  <!-- Open Graph -->
+  {%- assign og_image = page.image | default: site.og_image | absolute_url -%}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:locale" content="{{ site.lang | default: 'en' | replace: '-', '_' }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ desc | strip_html | truncate: 200 }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  {%- unless page.image -%}
+  <meta property="og:image:width" content="{{ site.og_image_width }}">
+  <meta property="og:image:height" content="{{ site.og_image_height }}">
+  <meta property="og:image:alt" content="{{ site.title }} — {{ site.subtitle }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- else -%}
+  <meta property="og:image:alt" content="{{ page.title | default: site.title }}">
+  <meta name="twitter:card" content="summary">
+  {%- endunless -%}
+  <meta name="twitter:image" content="{{ og_image }}">
+
+  {%- unless page.url == '/' or page.noindex or page.sitemap == false -%}
+  <!-- Breadcrumbs. To give the page a nice-looking URL for crawlers. -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ site.title | jsonify }},
+          "item": {{ '/' | absolute_url | jsonify }}
+        }
+        {%- if page.collection == 'projects' -%},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": {{ '/projects/' | absolute_url | jsonify }}
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | jsonify }},
+          "item": {{ page.url | absolute_url | jsonify }}
+        }
+        {%- else -%},
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | default: site.title | jsonify }},
+          "item": {{ page.url | absolute_url | jsonify }}
+        }
+        {%- endif -%}
+      ]
+    }
+  </script>
+  {%- endunless -%}
+
+  <!-- Emoji favicon, no image asset needed -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon | default: '📄' }}</text></svg>">
+
+  <!-- Set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') {
+        // No explicit choice yet — follow the OS/browser preference.
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+
+  <!-- Fetch the display font in parallel with the CSS instead of after it -->
+  <link rel="preload" href="{{ '/assets/fonts/fraunces-variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+  <!-- Instant navigation: the browser fully renders a same-origin page once a
+       click looks likely, so switching pages is near-zero-latency. Chromium
+       only; other browsers fall back to the hover-prefetch in site.js. -->
+  <script type="speculationrules">
+    {
+      "prerender": [{
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/assets/*" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }]
+    }
+  </script>
+</head>

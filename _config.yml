@@ -1,0 +1,121 @@
+# -----------------------------------------------------------------------------
+# Jude Pereira — personal site
+# Theme adapted from veedata.github.io (MIT) — see LICENSE.
+# -----------------------------------------------------------------------------
+
+title: Jude Pereira
+email: jude.pereira@asu.edu
+subtitle: Quantitative researcher and AI engineer with a background in theoretical physics.
+description: >
+  Jude Pereira — quantitative researcher and AI engineer building backtesting,
+  portfolio analytics, derivatives models, and LLM agents for markets, with a
+  Ph.D. in theoretical physics from Arizona State University (expected 2027).
+keywords: jude pereira, quantitative research, quant developer, ai engineer, llm agents, backtesting, derivatives pricing, deep hedging, machine learning, theoretical physics, asu
+lang: en
+icon: ⚛️
+
+# Small line above the name in the home-page hero.
+eyebrow: Quant Research · AI Engineering
+
+# Portrait shown beside the name on the home page (square image; remove to hide).
+photo: /assets/img/jude-pereira.jpg
+
+# Image used for og:image / twitter:image link previews.
+og_image: /assets/img/og-card.png
+og_image_width: 2400
+og_image_height: 1260
+
+# Focus areas, shown as a compact label row in the home-page hero, ABOVE the bio.
+research_areas:
+  - Quant Research & Backtesting
+  - Derivatives Pricing & Hedging
+  - LLM Agents & AI Engineering
+  - Ph.D., Theoretical Physics
+
+# The site's address. For a GitHub user site the repository must be named
+# jude2510.github.io. Change this if you use a custom domain.
+url: https://jude2510.github.io
+baseurl: ""
+
+# INSPIRE-HEP author record. .github/scripts/fetch_inspire_stats.py reads this to
+# fill the citation card on /publications/ and the per-paper citation counts.
+inspire_author_id: 1794695
+
+# -----------------------------------------------------------------------------
+# Navigation (order + labels controlled here; no hamburger on desktop)
+# -----------------------------------------------------------------------------
+
+# Primary items shown in the desktop bar AND the mobile floating island.
+nav_primary:
+  - { name: About, url: /, icon: user }
+  - { name: Projects, url: /projects/, icon: grid }
+  - { name: CV, url: /cv/, icon: file }
+  - { name: Publications, url: /publications/, icon: doc }
+
+# How many nav_primary items the mobile island shows before the rest spill into
+# the ⋮ menu. Reorder nav_primary to change WHICH ones make the cut.
+island_max: 3
+
+# Overflow items: shown inline on desktop, tucked into the island's ⋮ popover on
+# mobile (together with anything nav_primary spills past island_max).
+nav_more:
+  - { name: News, url: /news/, icon: bell }
+
+# -----------------------------------------------------------------------------
+# Collections
+# -----------------------------------------------------------------------------
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+# Project groups are rendered in THIS order.
+# Make sure to include a group for all projects to make them appear.
+# The group with key `research` renders as thread panels; others as cards.
+project_groups:
+  - key: quant
+    name: Quant Research & AI Engineering
+    # `highlight: true` adds a "Current focus" badge to the group.
+    highlight: true
+    note: Production analytics, LLM agents, and pricing, hedging, and risk models, built and tested end to end.
+  - key: research
+    name: Theoretical Physics Research
+    note: Ph.D. research at ASU — new solutions in gauge theory, quantum fluctuations of black holes, and the symmetries of spacetime.
+# (news is hand-maintained in _data/news.yml)
+
+# -----------------------------------------------------------------------------
+# Jekyll settings
+# -----------------------------------------------------------------------------
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    css_class: highlight
+    block:
+      line_numbers: false
+
+sass:
+  style: compressed
+
+include: ["_pages"]
+# Everything here exists in the repo; dotfiles (.git, .dockerignore …)
+# are excluded by Jekyll automatically and don't need listing.
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - vendor/
+
+plugins:
+  - jekyll-sitemap
+
+# -----------------------------------------------------------------------------
+# Analytics (optional)
+# -----------------------------------------------------------------------------
+
+# Cronitor RUM client key. Leave empty for no analytics. Only injected when
+# JEKYLL_ENV=production, so local `run.sh` sessions don't pollute the stats.
+cronitor_analytics:
