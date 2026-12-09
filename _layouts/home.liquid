@@ -41,8 +41,8 @@ layout: default
       {%- assign label = 'Citations across ' | append: inspire.papers_count | append: ' physics papers, on INSPIRE-HEP' -%}
     {%- endif -%}
     <li class="metric">
-      <span class="metric__value">{{ value }}</span>
-      <span class="metric__label">{{ label }}</span>
+      <span class="metric__value">{{ value | escape }}</span>
+      <span class="metric__label">{{ label | escape }}</span>
       {%- if m.url -%}<a class="metric__src" href="{{ m.url | relative_url }}">{{ m.src }}&nbsp;→</a>{%- elsif m.src -%}<span class="metric__src">{{ m.src }}</span>{%- endif -%}
     </li>
   {%- endfor -%}

@@ -9,7 +9,7 @@
   {%- endif -%}
   <div class="tile__body">
     <h3 class="tile__title">{{ proj.title }}</h3>
-    {%- if proj.metric -%}<p class="tile__metric">{{ proj.metric }}</p>{%- endif -%}
+    {%- if proj.metric -%}<p class="tile__metric">{{ proj.metric | escape }}</p>{%- endif -%}
     <p class="tile__desc">{{ proj.description | strip_html | escape }}</p>
     {%- if proj.topics -%}
       <ul class="chips">

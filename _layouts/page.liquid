@@ -10,7 +10,7 @@ layout: default
   {%- if page.description -%}<p class="head__lead">{{ page.description }}</p>{%- endif -%}
   {%- if page.metric or page.topics -%}
     <ul class="chips">
-      {%- if page.metric -%}<li class="chip chip--accent">{{ page.metric }}</li>{%- endif -%}
+      {%- if page.metric -%}<li class="chip chip--accent">{{ page.metric | escape }}</li>{%- endif -%}
       {%- for topic in page.topics -%}<li class="chip">{{ topic }}</li>{%- endfor -%}
     </ul>
   {%- endif -%}

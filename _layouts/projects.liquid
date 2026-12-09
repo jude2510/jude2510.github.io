@@ -23,7 +23,7 @@ layout: default
           <a class="prow" href="{{ p.url | relative_url }}">
             <div>
               <h3 class="prow__title">{{ p.title }}</h3>
-              {%- if p.metric -%}<p class="prow__metric">{{ p.metric }}</p>{%- endif -%}
+              {%- if p.metric -%}<p class="prow__metric">{{ p.metric | escape }}</p>{%- endif -%}
               <p class="prow__desc">{{ p.description | strip_html | escape }}</p>
               {%- if p.topics -%}
               <ul class="chips">{%- for t in p.topics -%}<li class="chip">{{ t }}</li>{%- endfor -%}</ul>
