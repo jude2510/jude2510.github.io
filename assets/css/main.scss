@@ -1,22 +1,9 @@
 ---
-# Compiled to /assets/css/main.css by Jekyll. The empty front matter is required.
+# Front matter tells Jekyll to compile this file to /assets/css/main.css.
 ---
 
-// Load order matters: tokens define the custom properties everything else uses.
-// @use (not @import) — @import is deprecated and goes away in Dart Sass 3.
-// Each partial is self-contained plain CSS, so no namespacing is needed.
-@use "tokens"; // colours, fonts, sizes — the only place to re-theme
-@use "base"; // reset + element defaults + .prose
-@use "layout"; // shell, container, page header, footer
-@use "nav"; // top bar (desktop) + floating island (mobile)
-@use "components"; // hero, cards, publications, news, CV, code
-
-// Rouge syntax highlighting, restricted to the palette (no new hues).
-.highlight {
-  .c, .c1, .cm, .cp, .cs { color: var(--muted); font-style: italic; }
-  .k, .kd, .kn, .kp, .kr, .kt, .nb, .bp { color: var(--accent); }
-  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr { color: var(--ink); }
-  .m, .mi, .mf, .mh, .mo { color: var(--ink); }
-  .o, .ow { color: var(--muted); }
-  .err { color: #c0392b; }
-}
+@use "tokens";
+@use "base";
+@use "shell";
+@use "home";
+@use "pages";

@@ -2,6 +2,7 @@
 layout: page
 title: Fragmentation of Relativistic Domain Walls
 description: ngwall, a Python evolver for relativistic Nambu–Goto domain walls on triangle meshes, run at scale on ASU's Sol supercomputer.
+metric: "ngwall · ASU Sol supercomputer"
 importance: 4
 group: research
 icon: mesh

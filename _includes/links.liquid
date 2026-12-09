@@ -1,0 +1,17 @@
+{%- comment -%}
+  Contact buttons from _data/socials.yml, plus the résumé from the CV page.
+  style: primary → filled button · button → outlined button · icon → icon only
+{%- endcomment -%}
+{%- assign cv_page = site.pages | where: "permalink", "/cv/" | first -%}
+{%- for s in site.data.socials -%}
+  {%- assign ext = true -%}
+  {%- if s.url contains 'mailto:' -%}{%- assign ext = false -%}{%- endif -%}
+  {%- if s.style == 'icon' -%}
+    <a class="btn btn--icon" href="{{ s.url }}" aria-label="{{ s.name }}" title="{{ s.name }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{% include icon.liquid name=s.icon %}</a>
+  {%- else -%}
+    <a class="btn{% if s.style == 'primary' %} btn--primary{% endif %}" href="{{ s.url }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{% include icon.liquid name=s.icon %}<span>{{ s.label | default: s.name }}</span></a>
+  {%- endif -%}
+  {%- if forloop.first and cv_page.resume_pdf -%}
+    <a class="btn" href="{{ '/assets/pdf/' | append: cv_page.resume_pdf | relative_url }}" target="_blank" rel="noopener">{% include icon.liquid name="download" %}<span>Résumé</span></a>
+  {%- endif -%}
+{%- endfor -%}

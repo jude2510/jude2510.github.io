@@ -2,6 +2,7 @@
 layout: page
 title: Symmetries of Flat Spacetime
 description: A double null gauge for asymptotically flat spacetime, new asymptotic symmetries, and the Page curve in flat space.
+metric: "5 papers · incl. JHEP 2025"
 importance: 3
 group: research
 icon: lightcone

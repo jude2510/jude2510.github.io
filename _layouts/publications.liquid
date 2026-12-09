@@ -1,83 +1,48 @@
 ---
 layout: default
 ---
-<div class="page-header">
-  <h1>Publications</h1>
-  <p class="lead">{{ page.description | default: 'Journal articles and preprints.' }}</p>
-</div>
+<header class="head">
+  <h1>{{ page.title }}</h1>
+  {%- if page.description -%}<p class="head__lead">{{ page.description }}</p>{%- endif -%}
+</header>
 
 {%- comment -%}
-  Citation card, filled at build time from INSPIRE-HEP by
-  .github/scripts/fetch_inspire_stats.py (writes _data/inspire_stats.yml).
-  If the fetch fails, the file is absent and the card is simply not shown.
+  Citation numbers from INSPIRE-HEP, fetched on every deploy by
+  .github/scripts/fetch_inspire_stats.py into _data/inspire_stats.yml.
+  If that fetch fails the file is absent and this block is skipped.
 {%- endcomment -%}
 {%- assign inspire = site.data.inspire_stats -%}
 {%- if inspire.available -%}
-<section class="pub-stats" aria-label="INSPIRE-HEP citation metrics">
-  <div class="pub-stats__head">
-    <h2 class="pub-stats__title">Research Impact</h2>
-    <span class="pub-stats__tooltip-wrap">
-      <button type="button" class="pub-stats__info" aria-describedby="inspire-stats-tip">
-        <span aria-hidden="true">i</span>
-        <span class="visually-hidden">Where these numbers come from</span>
-      </button>
-      <span class="pub-stats__tooltip" id="inspire-stats-tip">
-        From my <a href="{{ inspire.source_url }}" target="_blank" rel="noopener">INSPIRE-HEP</a> profile.
-        {%- if inspire.updated_at %}<br>Last updated {{ inspire.updated_at | date: "%b %-d, %Y" }}{% endif -%}
-      </span>
-    </span>
-  </div>
-  <div class="pub-stats__grid">
-    <article class="pub-stats__item">
-      <p class="pub-stats__label">Citations</p>
-      <p class="pub-stats__value">{{ inspire.citations | default: 0 }}</p>
-    </article>
-    <article class="pub-stats__item">
-      <p class="pub-stats__label">h-index</p>
-      <p class="pub-stats__value">{{ inspire.h_index | default: 0 }}</p>
-    </article>
-    <article class="pub-stats__item">
-      <p class="pub-stats__label">Papers</p>
-      <p class="pub-stats__value">{{ inspire.papers_count | default: 0 }}</p>
-    </article>
-  </div>
-
-  {%- assign graph = inspire.graph -%}
-  {%- assign by_size = graph | sort: "citations" -%}
-  {%- assign peak = by_size | last -%}
-  {%- if graph.size > 1 and peak.citations > 0 -%}
-    <figure class="pub-chart">
-      <details class="pub-chart__disclosure" open>
-        <summary class="pub-chart__summary">Citations by year</summary>
-        <div class="pub-chart__plot">
-          {%- for point in graph -%}
-            {%- assign height = point.citations | times: 100.0 | divided_by: peak.citations | round: 1 -%}
-            <div class="pub-chart__col" title="{{ point.year }} · {{ point.citations }} citations">
-              <div class="pub-chart__track">
-                <span class="pub-chart__value">{{ point.citations }}</span>
-                <span class="pub-chart__bar" style="height: {{ height }}%"></span>
-              </div>
-              <span class="pub-chart__year">{{ point.year }}</span>
-            </div>
-          {%- endfor -%}
+<section class="sec">
+  <h2 class="label sec__label">Impact</h2>
+  <div class="impact">
+    <ul class="metrics" aria-label="Citation metrics">
+      <li class="metric"><span class="metric__value">{{ inspire.citations }}</span><span class="metric__label">Citations</span></li>
+      <li class="metric"><span class="metric__value">{{ inspire.h_index }}</span><span class="metric__label">h-index</span></li>
+      <li class="metric"><span class="metric__value">{{ inspire.papers_count }}</span><span class="metric__label">Papers</span></li>
+    </ul>
+    {%- assign graph = inspire.graph -%}
+    {%- assign peak = graph | sort: "citations" | last -%}
+    {%- if graph.size > 1 and peak.citations > 0 -%}
+    <div class="bars" role="img" aria-label="Citations per year: {% for pt in graph %}{{ pt.year }}, {{ pt.citations }}{% unless forloop.last %}; {% endunless %}{% endfor %}">
+      {%- for pt in graph -%}
+        {%- assign h = pt.citations | times: 100.0 | divided_by: peak.citations | round: 1 -%}
+        <div class="bars__col" title="{{ pt.year }}: {{ pt.citations }} citations">
+          <div class="bars__track"><span class="bars__bar" style="height: {{ h }}%"><span class="bars__n">{{ pt.citations }}</span></span></div>
+          <span class="bars__year">{{ pt.year }}</span>
         </div>
-      </details>
-      <table class="visually-hidden">
-        <caption>Citations by year, from INSPIRE-HEP</caption>
-        <thead>
-          <tr><th scope="col">Year</th><th scope="col">Citations</th></tr>
-        </thead>
-        <tbody>
-          {%- for point in graph -%}
-            <tr><th scope="row">{{ point.year }}</th><td>{{ point.citations }}</td></tr>
-          {%- endfor -%}
-        </tbody>
-      </table>
-    </figure>
-  {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+    <p class="impact__src">Citations per year, from <a href="{{ inspire.source_url }}" target="_blank" rel="noopener">INSPIRE-HEP</a>{% if inspire.updated_at %}, updated {{ inspire.updated_at | date: "%b %-d, %Y" }}{% endif %}.</p>
+  </div>
 </section>
 {%- endif -%}
 
-{% include pub-list.liquid %}
-
-<div class="pub-footnote">{{ content }}</div>
+<section class="sec">
+  <h2 class="label sec__label">Papers</h2>
+  <div>
+    {% include pub-list.liquid %}
+    <div class="papers-note">{{ content }}</div>
+  </div>
+</section>

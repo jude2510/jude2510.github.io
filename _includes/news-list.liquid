@@ -1,23 +1,19 @@
 {%- comment -%}
-  Renders news items from _data/news.yml, newest first.
-  Each entry: { date: YYYY-MM-DD, text: "markdown", link: "optional url" }
-  Dates show as month + year; add `day: true` to an entry to show the full date.
-  include.limit (int) optionally caps the count.
+  News from _data/news.yml, newest first. include.limit caps how many show.
+  Each entry: { date: YYYY-MM-DD, text: "markdown", day: true (optional) }
+  Dates show as month + year unless `day: true`.
 {%- endcomment -%}
 {%- assign items = site.data.news | sort: 'date' | reverse -%}
-{%- if include.limit -%}{% assign items = items | slice: 0, include.limit %}{%- endif -%}
-<ul class="news">
-  {%- for item in items -%}
-    <li class="news__item">
-      {%- if item.day -%}
-      <time class="news__date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time>
-      {%- else -%}
-      <time class="news__date" datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
-      {%- endif -%}
-      <div class="news__body">
-        {{ item.text | markdownify }}
-        {%- if item.link -%} <a href="{{ item.link }}" target="_blank" rel="noopener">→</a>{%- endif -%}
-      </div>
-    </li>
+{%- assign cap = include.limit | default: items.size -%}
+<ol class="tape">
+  {%- for item in items limit: cap -%}
+  <li class="tape__item">
+    {%- if item.day -%}
+    <time class="tape__date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time>
+    {%- else -%}
+    <time class="tape__date" datetime="{{ item.date | date: '%Y-%m' }}">{{ item.date | date: '%b %Y' }}</time>
+    {%- endif -%}
+    <div class="tape__text">{{ item.text | markdownify }}</div>
+  </li>
   {%- endfor -%}
-</ul>
+</ol>

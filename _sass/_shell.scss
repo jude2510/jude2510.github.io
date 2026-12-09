@@ -1,0 +1,214 @@
+// Page frame: top bar, wrap, section grid, page heads, footer.
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+// --- Top bar ------------------------------------------------------------------
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 3.75rem;
+}
+.bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.bar__mark {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.bar__nav {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bar__nav::-webkit-scrollbar {
+  display: none;
+}
+.bar__link {
+  flex: none;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  transition: color 0.15s, background-color 0.15s;
+}
+.bar__link:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.bar__link[aria-current="page"] {
+  color: var(--accent);
+}
+.bar__theme {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted);
+}
+.bar__theme:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.bar__theme svg {
+  width: 1rem;
+  height: 1rem;
+}
+.bar__theme .i-sun,
+:root[data-theme="light"] .bar__theme .i-moon {
+  display: none;
+}
+:root[data-theme="light"] .bar__theme .i-sun {
+  display: block;
+}
+// Phones: brand and theme on one line, the nav scrolls sideways below.
+@media (max-width: 640px) {
+  .bar__inner {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-block: 0.5rem 0.25rem;
+  }
+  .bar__theme {
+    margin-left: auto;
+  }
+  .bar__nav {
+    order: 3;
+    width: calc(100% + 2rem);
+    margin: 0.25rem -1rem 0;
+    padding: 0 0.6rem 0.25rem;
+  }
+}
+
+main {
+  display: block;
+  min-height: 70vh;
+}
+
+// --- Section grid: mono label on the left, content on the right ----------------
+.sec {
+  display: grid;
+  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding-block: 2.75rem;
+  border-top: 1px solid var(--line);
+}
+.sec__label {
+  padding-top: 0.2rem;
+}
+.sec__label a {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--accent);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.sec__note {
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .sec {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 2.25rem;
+  }
+  .sec__label a {
+    margin: 0 0 0 0.75rem;
+  }
+}
+
+// --- Page head (inner pages) ----------------------------------------------------
+.head {
+  padding-block: 3rem 2.25rem;
+}
+.head__crumb {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.head__crumb a:hover {
+  color: var(--accent);
+}
+.head h1 {
+  font-size: clamp(2rem, 4.5vw, 2.9rem);
+  letter-spacing: -0.02em;
+}
+.head__lead {
+  max-width: 62ch;
+  margin-top: 0.9rem;
+  font-size: 1.12rem;
+  color: var(--muted);
+}
+.head .chips {
+  margin-top: 1.1rem;
+}
+.head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+// Reading column for project pages and other prose.
+.read {
+  max-width: 760px;
+  padding-bottom: 4rem;
+}
+
+// --- Footer -------------------------------------------------------------------
+.foot {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.foot__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.75rem 2.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+.foot a:hover {
+  color: var(--accent);
+}

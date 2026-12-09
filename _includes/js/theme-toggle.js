@@ -1,34 +1,13 @@
-// Light/dark theme toggle. Pre-paint theme is set inline in <head>.
+// Dark is the default; the button flips to light and remembers the choice.
+// The pre-paint check lives inline in <head> so there is no flash.
 (function () {
-  function current() {
-    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-  }
-  function paint(theme) {
-    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.removeAttribute('data-theme');
-  }
-  function apply(theme) {
-    paint(theme);
-    try { localStorage.setItem('theme', theme); } catch (e) {}
-  }
-  function toggle() { apply(current() === 'dark' ? 'light' : 'dark'); }
-
-  ['theme-toggle', 'theme-toggle-m'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('click', toggle);
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var root = document.documentElement;
+  btn.addEventListener('click', function () {
+    var light = root.getAttribute('data-theme') !== 'light';
+    if (light) root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
   });
-
-  // Until the reader picks a side, track the OS preference live — if a reader
-  // theme flips at sunset, this should work.
-  if (window.matchMedia) {
-    var mq = window.matchMedia('(prefers-color-scheme: light)');
-    var onChange = function (e) {
-      var stored;
-      try { stored = localStorage.getItem('theme'); } catch (err) {}
-      if (stored === 'dark' || stored === 'light') return;
-      paint(e.matches ? 'light' : 'dark');
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onChange);
-    else if (mq.addListener) mq.addListener(onChange);
-  }
 })();

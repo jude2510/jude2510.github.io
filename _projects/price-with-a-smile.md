@@ -1,9 +1,10 @@
 ---
 layout: page
 title: "Price with a Smile: Local Volatility Surface & Backtest"
-description: "Top project, Erdős Fall 2025. SPX local-volatility backtest, cut from 5 hours to 12 minutes on HPC."
+description: "An arbitrage-free SPX option surface, Dupire local volatility, and a delta-hedging backtest against Black–Scholes."
 thumb: /assets/img/projects/thumbs/thumb-price-with-a-smile.jpg
 thumb_alt: "SPX implied-volatility smiles against strike over forward on 30 September 2025"
+metric: "5h → 12m on HPC · Top project, Erdős 2025"
 importance: 4
 featured: true
 group: quant

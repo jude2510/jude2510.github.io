@@ -1,0 +1,19 @@
+# Experience and education on the home page, newest first.
+# The full record is on /cv/ (_data/cv.yml).
+
+- when: 2026 – now
+  org: Fennel Markets
+  role: Quantitative Research / AI Engineer Intern
+  url: /projects/fennel-markets/
+
+- when: 2021 – 2027
+  org: Arizona State University
+  role: Ph.D. in Physics; graduate research and teaching assistant · defending Spring 2027
+
+- when: 2018 – 2019
+  org: University of Cambridge
+  role: Part III of the Mathematical Tripos (MASt, Applied Mathematics) · Cambridge Trust Scholar
+
+- when: 2014 – 2018
+  org: NIT Calicut
+  role: B.Tech. in Engineering Physics

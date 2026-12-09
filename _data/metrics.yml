@@ -1,0 +1,27 @@
+# The numbers strip on the home page (_layouts/home.liquid). Four reads best.
+#   value : the number, as shown (keep it short; it does not wrap)
+#   label : what it measures, one line
+#   src   : where it comes from (shown small, links to `url`)
+#   inspire: citations → value is replaced by the live INSPIRE citation count
+#            when _data/inspire_stats.yml exists
+
+- value: "< 1 min"
+  label: Plain-English strategy to finished backtest, with LLM agents
+  src: Agentic Backtester
+  url: /projects/agentic-backtester/
+
+- value: "5h → 12m"
+  label: SPX local-volatility backtest, parallelized on HPC · top project
+  src: Price with a Smile
+  url: /projects/price-with-a-smile/
+
+- value: "0.80"
+  label: ROC-AUC, unsupervised fraud detection on 600K transactions · 1st prize
+  src: Fraud detection
+  url: /projects/fraud-detection/
+
+- value: "10"
+  label: Physics papers, in Phys. Rev. D, JHEP, and on arXiv
+  src: Publications
+  url: /publications/
+  inspire: citations

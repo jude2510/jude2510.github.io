@@ -1,16 +1,21 @@
 ---
 layout: default
 ---
-<div class="page-header">
+<header class="head">
+  {%- if page.collection == 'projects' -%}
+    {%- assign grp = site.project_groups | where: 'key', page.group | first -%}
+    <p class="label head__crumb"><a href="{{ '/projects/' | relative_url }}">Projects</a><span aria-hidden="true">/</span><span>{{ grp.name | default: 'Project' }}</span></p>
+  {%- endif -%}
   <h1>{{ page.title }}</h1>
-  {%- if page.description -%}<p class="lead">{{ page.description }}</p>{%- endif -%}
-  {%- if page.topics -%}
-    <ul class="page-topics">
-      {%- for topic in page.topics -%}<li class="topic">{{ topic }}</li>{%- endfor -%}
+  {%- if page.description -%}<p class="head__lead">{{ page.description }}</p>{%- endif -%}
+  {%- if page.metric or page.topics -%}
+    <ul class="chips">
+      {%- if page.metric -%}<li class="chip chip--accent">{{ page.metric }}</li>{%- endif -%}
+      {%- for topic in page.topics -%}<li class="chip">{{ topic }}</li>{%- endfor -%}
     </ul>
   {%- endif -%}
-</div>
+</header>
 
-<div class="prose">
+<div class="read prose">
   {{ content }}
 </div>

@@ -1,7 +1,8 @@
 ---
 layout: page
 title: Fraud Detection with Deep Learning
-description: "First prize, Erdős Summer 2025. Fraud autoencoder: 0.80 ROC-AUC, nearly 2× baseline precision."
+description: "An unsupervised autoencoder for card fraud, built on 600,000 real transactions with a team of five."
+metric: "0.80 ROC-AUC · 1st prize, Erdős 2025"
 importance: 5
 group: quant
 topics:

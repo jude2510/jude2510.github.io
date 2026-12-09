@@ -1,29 +1,27 @@
-// Publications: reveal/hide a BibTeX block, with a copy button.
+// Publications: the BibTeX chip opens the entry below the paper, with a copy button.
 (function () {
-  document.querySelectorAll('.bibtex-toggle').forEach(function (btn) {
+  document.querySelectorAll('.bib-toggle').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var pub = btn.closest('.pub');
-      var pre = pub && pub.querySelector('.pub__bibtex');
+      var paper = btn.closest('.paper');
+      var pre = paper && paper.querySelector('.paper__bib');
       if (!pre) return;
-      var willOpen = pre.hasAttribute('hidden');
-      if (willOpen) { pre.removeAttribute('hidden'); } else { pre.setAttribute('hidden', ''); }
-      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      var open = pre.hidden;
+      pre.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
     });
   });
 
-  document.querySelectorAll('.pub__bibtex').forEach(function (pre) {
+  document.querySelectorAll('.paper__bib').forEach(function (pre) {
     var b = document.createElement('button');
     b.className = 'copy-btn';
     b.type = 'button';
     b.textContent = 'copy';
     b.addEventListener('click', function () {
-      var text = pre.querySelector('code').textContent;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function () {
-          b.textContent = 'copied';
-          setTimeout(function () { b.textContent = 'copy'; }, 1200);
-        });
-      }
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.querySelector('code').textContent).then(function () {
+        b.textContent = 'copied';
+        setTimeout(function () { b.textContent = 'copy'; }, 1200);
+      }, function () {});
     });
     pre.appendChild(b);
   });

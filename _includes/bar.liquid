@@ -1,0 +1,28 @@
+{%- comment -%}
+  Top bar: monogram + name, the nav from _config.yml (nav), theme switch.
+  A link is current when the page URL equals it, or starts with it (so a
+  project page lights up "Projects"). "/" only matches itself.
+{%- endcomment -%}
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="bar__brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+      <span class="bar__mark" aria-hidden="true">JP</span>
+      <span>{{ site.title }}</span>
+    </a>
+    <nav class="bar__nav" aria-label="Main">
+      {%- for item in site.nav -%}
+        {%- assign current = false -%}
+        {%- if item.url == '/' -%}
+          {%- if page.url == '/' -%}{%- assign current = true -%}{%- endif -%}
+        {%- else -%}
+          {%- assign head = page.url | slice: 0, item.url.size -%}
+          {%- if head == item.url -%}{%- assign current = true -%}{%- endif -%}
+        {%- endif -%}
+        <a class="bar__link" href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.name }}</a>
+      {%- endfor -%}
+    </nav>
+    <button class="bar__theme" id="theme-toggle" type="button" aria-label="Switch between dark and light">
+      {% include icon.liquid name="moon" %}{% include icon.liquid name="sun" %}
+    </button>
+  </div>
+</header>

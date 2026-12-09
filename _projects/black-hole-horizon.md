@@ -2,6 +2,7 @@
 layout: page
 title: Quantum Fluctuations of Black-Hole Horizons
 description: How much the area of a black hole's horizon fluctuates once the metric itself is treated quantum mechanically.
+metric: "JHEP 2025"
 importance: 2
 group: research
 icon: blackhole

@@ -1,14 +1,11 @@
 ---
-# Concatenated at build time into ONE file so a page costs one JS request
-# instead of six. Sources live in _includes/js/ — edit those, not this file.
-# Every block is an IIFE that bails out when its elements aren't on the page,
-# so shipping all of them everywhere is safe and still under 8 KB.
+# One script for the whole site, stitched together at build time from
+# _includes/js/. Each block checks for its own elements first, so it is safe
+# to load everywhere.
 layout: null
 ---
 {% include js/theme-toggle.js %}
-{% include js/nav-island.js %}
 {% include js/copy-code.js %}
 {% include js/bibtex.js %}
 {% include js/pub-filter.js %}
-{% include js/chart-collapse.js %}
 {% include js/prefetch.js %}

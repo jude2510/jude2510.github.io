@@ -2,6 +2,7 @@
 layout: page
 title: Flux Tubes in Non-Abelian Gauge Theory
 description: Constructing classical electric flux tube solutions of Yang–Mills theory and testing whether they survive perturbations.
+metric: "3 papers in Phys. Rev. D + 1 preprint"
 importance: 1
 group: research
 icon: fluxtube

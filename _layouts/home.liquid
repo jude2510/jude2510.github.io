@@ -2,108 +2,103 @@
 layout: default
 ---
 {%- comment -%}
-  Home-page order is deliberate and reads top-to-bottom as an argument:
-
-    identity  → who this is
-    thesis    → what they work on, scannable
-    proof     → why you should keep reading
-    substance → what the work actually asks - research threads
-    evidence  → the receipts - selected projects (featured: true)
-    new(s)    → that it is still happening
-    onward    → where to go next
+  Home page, top to bottom:
+    hero      → who, what, now, how to reach me (+ photo and status)
+    metrics   → four numbers that prove it (_data/metrics.yml)
+    about     → the page's own markdown (_pages/about.md)
+    focus     → watchlist rows (_data/focus.yml)
+    projects  → featured projects (front matter `featured: true`)
+    timeline  → experience and education (_data/timeline.yml)
+    news      → the latest few items (_data/news.yml)
 {%- endcomment -%}
-<section class="home-hero">
-  <div class="home-hero__head{% if site.photo %} home-hero__head--photo{% endif %}">
-    {%- if site.photo %}
-    <img class="home-hero__photo" src="{{ site.photo | relative_url }}" alt="Portrait of {{ site.title }}" width="800" height="800" fetchpriority="high">
+<section class="hero">
+  <div class="hero__text">
+    <p class="label hero__kicker">{{ site.eyebrow }}</p>
+    <h1 class="hero__name">{{ site.title }}</h1>
+    <p class="hero__lead">{{ page.hero | default: site.subtitle }}</p>
+    {%- if site.now %}
+    <p class="hero__now"><span class="label">Now</span>{% if site.now_url %}<a href="{{ site.now_url | relative_url }}">{{ site.now }}</a>{% else %}<span>{{ site.now }}</span>{% endif %}</p>
     {%- endif %}
-    <div class="home-hero__intro">
-      <p class="eyebrow">{{ site.eyebrow }}</p>
-      <h1>{{ site.title }}</h1>
-      <p class="home-hero__lead">{{ page.hero | default: site.subtitle }}</p>
-    </div>
+    <div class="hero__actions">{% include links.liquid %}</div>
   </div>
-
-  <ul class="research-areas" aria-label="Research areas">
-    {%- for area in site.research_areas -%}<li>{{ area }}</li>{%- endfor -%}
-  </ul>
-
-  <div class="bio">{{ content }}</div>
-  {% include social.liquid %}
+  {%- if site.photo %}
+  <figure class="hero__photo">
+    <img src="{{ site.photo | relative_url }}" alt="Portrait of {{ site.title }}" width="800" height="800" fetchpriority="high">
+    {%- if site.status %}
+    <figcaption class="hero__status"><span class="dot" aria-hidden="true"></span><span><strong>{{ site.status }}</strong>{% if site.status_detail %}<br>{{ site.status_detail }}{% endif %}</span></figcaption>
+    {%- endif %}
+  </figure>
+  {%- endif %}
 </section>
 
-<ul class="highlights" aria-label="Highlights">
-  {%- for h in site.data.highlights -%}
-  <li class="highlights__item">
-    <span class="highlights__label">{{ h.label }}</span>
-    <span class="highlights__detail">{{ h.detail }}</span>
-  </li>
+{%- assign inspire = site.data.inspire_stats -%}
+<ul class="metrics" aria-label="Highlights in numbers">
+  {%- for m in site.data.metrics -%}
+    {%- assign value = m.value -%}
+    {%- assign label = m.label -%}
+    {%- if m.inspire == 'citations' and inspire.available -%}
+      {%- assign value = inspire.citations -%}
+      {%- assign label = 'Citations across ' | append: inspire.papers_count | append: ' physics papers, on INSPIRE-HEP' -%}
+    {%- endif -%}
+    <li class="metric">
+      <span class="metric__value">{{ value }}</span>
+      <span class="metric__label">{{ label }}</span>
+      {%- if m.url -%}<a class="metric__src" href="{{ m.url | relative_url }}">{{ m.src }}&nbsp;→</a>{%- elsif m.src -%}<span class="metric__src">{{ m.src }}</span>{%- endif -%}
+    </li>
   {%- endfor -%}
 </ul>
 
-<section class="section">
-  <div class="section__head">
-    <h2>What I Work On</h2>
-    <a href="{{ '/projects/' | relative_url }}">the work →</a>
-  </div>
-  <div class="threads">
-    {%- for t in site.data.research -%}
-    <article class="thread">
-      <span class="thread__icon" aria-hidden="true">{% include icon.liquid name=t.icon %}</span>
-      <div class="thread__body">
-        <h3 class="thread__name">{{ t.name }}</h3>
-        <p class="thread__q">{{ t.question }}</p>
+<section class="sec">
+  <h2 class="label sec__label">About</h2>
+  <div class="about">{{ content }}</div>
+</section>
+
+<section class="sec">
+  <h2 class="label sec__label">Focus</h2>
+  <ol class="rows">
+    {%- for f in site.data.focus -%}
+    <li class="row">
+      <span class="row__tick" aria-hidden="true">{{ f.tick }}</span>
+      <div>
+        <h3 class="row__title">{{ f.name }}</h3>
+        <p class="row__text">{{ f.text }}</p>
       </div>
-      <ul class="thread__evidence">
-        {%- for e in t.evidence -%}<li>{{ e }}</li>{%- endfor -%}
+      <ul class="chips">
+        {%- for e in f.evidence -%}<li class="chip">{{ e }}</li>{%- endfor -%}
       </ul>
-    </article>
+    </li>
     {%- endfor -%}
-  </div>
+  </ol>
 </section>
 
 {%- assign featured = site.projects | where: 'featured', true | sort: 'importance' -%}
 {%- if featured.size > 0 -%}
-<section class="section">
-  <div class="section__head">
-    <h2>Selected Projects</h2>
-    <a href="{{ '/projects/' | relative_url }}">all projects →</a>
-  </div>
-  <div class="cards">
+<section class="sec">
+  <h2 class="label sec__label">Selected projects<br><a href="{{ '/projects/' | relative_url }}">All projects →</a></h2>
+  <div class="tiles">
     {%- for project in featured -%}
-      {% include project-card.liquid project=project media=true %}
+      {% include project-card.liquid project=project %}
     {%- endfor -%}
   </div>
 </section>
 {%- endif -%}
 
-<section class="section">
-  <div class="section__head">
-    <h2>Recent news</h2>
-    <a href="{{ '/news/' | relative_url }}">all news →</a>
-  </div>
-  {% include news-list.liquid limit=5 %}
+<section class="sec">
+  <h2 class="label sec__label">Experience<br><a href="{{ '/cv/' | relative_url }}">Full CV →</a></h2>
+  <ol class="tl">
+    {%- for t in site.data.timeline -%}
+    <li class="tl__item">
+      <span class="tl__when">{{ t.when }}</span>
+      <div>
+        {%- if t.url -%}<a class="tl__org" href="{{ t.url | relative_url }}">{{ t.org }}</a>{%- else -%}<span class="tl__org">{{ t.org }}</span>{%- endif -%}
+        <span class="tl__role"> · {{ t.role }}</span>
+      </div>
+    </li>
+    {%- endfor -%}
+  </ol>
 </section>
 
-<section class="section">
-  <div class="section__head">
-    <h2>Explore</h2>
-  </div>
-  <nav class="quicklinks" aria-label="Explore the site">
-    <a class="quicklink" href="{{ '/projects/' | relative_url }}">
-      {% include icon.liquid name="grid" %}
-      <span class="quicklink__title">Projects</span>
-      <span class="quicklink__desc">Quant, AI &amp; physics work</span>
-    </a>
-    <a class="quicklink" href="{{ '/cv/' | relative_url }}">
-      {% include icon.liquid name="file" %}
-      <span class="quicklink__title">CV</span>
-      <span class="quicklink__desc">Experience, skills &amp; résumé</span>
-    </a>
-    <a class="quicklink" href="{{ '/publications/' | relative_url }}">
-      {% include icon.liquid name="doc" %}
-      <span class="quicklink__title">Publications</span>
-      <span class="quicklink__desc">Physics papers &amp; citations</span>
-    </a>
-  </nav>
+<section class="sec">
+  <h2 class="label sec__label">News<br><a href="{{ '/news/' | relative_url }}">All news →</a></h2>
+  {% include news-list.liquid limit=4 %}
 </section>

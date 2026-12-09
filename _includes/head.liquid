@@ -75,25 +75,21 @@
   </script>
   {%- endunless -%}
 
-  <!-- Emoji favicon, no image asset needed -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon | default: '📄' }}</text></svg>">
+  <!-- Favicon: a JP monogram, drawn inline -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0d10'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2334d399'%3EJP%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0d10">
 
-  <!-- Set theme before paint to avoid a flash -->
+  <!-- Theme before first paint. Dark unless the reader chose light. -->
   <script>
     (function () {
       var t;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') {
-        // No explicit choice yet — follow the OS/browser preference.
-        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
     })();
   </script>
 
-  <!-- Fetch the display font in parallel with the CSS instead of after it -->
-  <link rel="preload" href="{{ '/assets/fonts/fraunces-variable.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-
+  <link rel="preload" href="{{ '/assets/fonts/plex-sans-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/plex-mono-500.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 
   <!-- Instant navigation: the browser fully renders a same-origin page once a

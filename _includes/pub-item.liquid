@@ -1,22 +1,16 @@
 {%- comment -%}
-  A single publication row. Expects include.p.
-
-  `type` gives both the FILTER bucket (data-cat, see pub-list.liquid) and the
-  label at the start of the venue line ("Journal · Phys. Rev. D 2026").
-  The full reference (`venue`) survives as the hover title.
-
-  Chips are reserved for things only some papers have: DOI, arXiv, code,
-  BibTeX, a status, hand-set tags, and the INSPIRE citation count (filled at
-  build time by .github/scripts/fetch_inspire_stats.py, keyed by arXiv ID).
+  One paper. Expects include.p (an entry of _data/publications.yml).
+  `type` decides the filter bucket and the word before the venue.
+  Citation counts come from _data/inspire_stats.yml (built on deploy by
+  .github/scripts/fetch_inspire_stats.py), matched by arXiv ID.
 {%- endcomment -%}
 {%- assign p = include.p -%}
 {%- case p.type -%}
-{%- when 'preprint' -%}{%- assign cat = 'preprint' -%}{%- assign kind_label = 'Preprint' -%}
-{%- when 'proceedings' -%}{%- assign cat = 'proceedings' -%}{%- assign kind_label = 'Proceedings' -%}
-{%- when 'thesis' -%}{%- assign cat = 'thesis' -%}{%- assign kind_label = 'Thesis' -%}
-{%- else -%}{%- assign cat = 'journal' -%}{%- assign kind_label = 'Journal' -%}
+{%- when 'preprint' -%}{%- assign cat = 'preprint' -%}{%- assign kind = 'Preprint' -%}
+{%- when 'proceedings' -%}{%- assign cat = 'proceedings' -%}{%- assign kind = 'Proceedings' -%}
+{%- when 'thesis' -%}{%- assign cat = 'thesis' -%}{%- assign kind = 'Thesis' -%}
+{%- else -%}{%- assign cat = 'journal' -%}{%- assign kind = 'Journal' -%}
 {%- endcase -%}
-{%- assign venue_short = p.short | default: p.venue -%}
 {%- assign doi_url = '' -%}
 {%- if p.doi -%}{%- assign doi_url = 'https://doi.org/' | append: p.doi -%}{%- endif -%}
 {%- assign arxiv_url = '' -%}
@@ -27,33 +21,24 @@
   {%- assign rec = site.data.inspire_stats.papers[p.arxiv] -%}
   {%- if rec -%}{%- assign cites = rec.citations | default: 0 -%}{%- endif -%}
 {%- endif -%}
-<div class="pub{% if include.numbered %} pub--numbered{% endif %}" data-cat="{{ cat }}" data-year="{{ p.year }}">
-  {%- if include.numbered -%}<span class="pub__num" aria-hidden="true"></span>{%- endif -%}
-  <h3 class="pub__title">
-    {%- if title_url != '' -%}<a href="{{ title_url }}" target="_blank" rel="noopener">{{ p.title }}</a>
-    {%- else -%}{{ p.title }}{%- endif -%}
+<article class="paper" data-cat="{{ cat }}" data-year="{{ p.year }}">
+  <h3 class="paper__title">
+    {%- if title_url != '' -%}<a href="{{ title_url }}" target="_blank" rel="noopener">{{ p.title }}</a>{%- else -%}{{ p.title }}{%- endif -%}
   </h3>
-  <p class="pub__authors">{{ p.authors }}</p>
-  <p class="pub__links">
-    {%- comment -%}
-      .pub__kind is hidden by CSS once a specific filter is pressed. No stray
-      whitespace between the tags — a newline before the venue renders as a
-      leading space and offsets the "·" from ::after.
-    {%- endcomment -%}
-    <span class="pub__venue"{% if p.venue and p.venue != venue_short %} title="{{ p.venue }}"{% endif %}><span class="pub__kind">{{ kind_label }}</span>{%- if venue_short -%}{{ venue_short }}{%- endif -%}{%- if p.year %} {{ p.year }}{% endif -%}</span>
-    {%- if p.status -%}<span class="badge badge--status">{{ p.status }}</span>{%- endif -%}
-    {%- for t in p.tags -%}<span class="badge badge--flag">{{ t }}</span>{%- endfor -%}
-    {%- if doi_url != '' -%}<a class="badge badge--tag" href="{{ doi_url }}" target="_blank" rel="noopener">DOI</a>{%- endif -%}
-    {%- if arxiv_url != '' -%}<a class="badge badge--tag" href="{{ arxiv_url }}" target="_blank" rel="noopener">arXiv</a>{%- endif -%}
-    {%- if p.code -%}<a class="badge badge--tag" href="{{ p.code }}" target="_blank" rel="noopener">Code</a>{%- endif -%}
+  <p class="paper__authors">{{ p.authors }}</p>
+  <div class="paper__meta">
+    <span class="paper__venue"{% if p.venue %} title="{{ p.venue }}"{% endif %}>{{ kind }} · {{ p.short | default: p.venue }} {{ p.year }}</span>
+    {%- if p.status -%}<span class="chip chip--accent">{{ p.status }}</span>{%- endif -%}
+    {%- for t in p.tags -%}<span class="chip chip--accent">{{ t }}</span>{%- endfor -%}
+    {%- if doi_url != '' -%}<a class="chip" href="{{ doi_url }}" target="_blank" rel="noopener">DOI</a>{%- endif -%}
+    {%- if arxiv_url != '' -%}<a class="chip" href="{{ arxiv_url }}" target="_blank" rel="noopener">arXiv</a>{%- endif -%}
+    {%- if p.code -%}<a class="chip" href="{{ p.code }}" target="_blank" rel="noopener">Code</a>{%- endif -%}
     {%- unless include.compact -%}
-      {%- if p.bibtex -%}<button class="badge badge--tag bibtex-toggle" type="button" aria-expanded="false">BibTeX</button>{%- endif -%}
+      {%- if p.bibtex -%}<button class="chip bib-toggle" type="button" aria-expanded="false">BibTeX</button>{%- endif -%}
     {%- endunless -%}
-    {%- if cites > 0 -%}<a class="badge badge--cites" href="https://inspirehep.net/literature?q=refersto%3Arecid%3A{{ rec.recid }}" target="_blank" rel="noopener" title="Citations on INSPIRE-HEP">{{ cites }} citation{% if cites != 1 %}s{% endif %}</a>{%- endif -%}
-  </p>
+    {%- if cites > 0 -%}<a class="paper__cites" href="https://inspirehep.net/literature?q=refersto%3Arecid%3A{{ rec.recid }}" target="_blank" rel="noopener" title="Citing papers on INSPIRE-HEP">{{ cites }} citation{% if cites != 1 %}s{% endif %}</a>{%- endif -%}
+  </div>
   {%- unless include.compact -%}
-    {%- if p.bibtex -%}
-      <pre class="pub__bibtex" hidden><code>{{ p.bibtex | escape }}</code></pre>
-    {%- endif -%}
+    {%- if p.bibtex -%}<pre class="paper__bib" hidden><code>{{ p.bibtex | escape }}</code></pre>{%- endif -%}
   {%- endunless -%}
-</div>
+</article>

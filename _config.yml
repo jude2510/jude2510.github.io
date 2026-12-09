@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # Jude Pereira — personal site
-# Theme adapted from veedata.github.io (MIT) — see LICENSE.
+# Jekyll site; see README.md for where everything lives.
 # -----------------------------------------------------------------------------
 
 title: Jude Pereira
@@ -12,25 +12,23 @@ description: >
   Ph.D. in theoretical physics from Arizona State University (expected 2027).
 keywords: jude pereira, quantitative research, quant developer, ai engineer, llm agents, backtesting, derivatives pricing, deep hedging, machine learning, theoretical physics, asu
 lang: en
-icon: ⚛️
 
-# Small line above the name in the home-page hero.
+# Home-page hero ------------------------------------------------------------
+# Mono line above the name.
 eyebrow: Quant Research · AI Engineering
-
-# Portrait shown beside the name on the home page (square image; remove to hide).
+# "Now" line under the summary.
+now: Quant Research / AI Engineer Intern at Fennel Markets
+now_url: /projects/fennel-markets/
+# Status beside the live dot under the photo: a headline and a detail line.
+status: Open to full-time roles
+status_detail: From Spring 2027 · Tempe, AZ
+# Square portrait (remove to hide).
 photo: /assets/img/jude-pereira.jpg
 
 # Image used for og:image / twitter:image link previews.
 og_image: /assets/img/og-card.png
 og_image_width: 2400
 og_image_height: 1260
-
-# Focus areas, shown as a compact label row in the home-page hero, ABOVE the bio.
-research_areas:
-  - Quant Research & Backtesting
-  - Derivatives Pricing & Hedging
-  - LLM Agents & AI Engineering
-  - Ph.D., Theoretical Physics
 
 # The site's address. For a GitHub user site the repository must be named
 # jude2510.github.io. Change this if you use a custom domain.
@@ -42,24 +40,15 @@ baseurl: ""
 inspire_author_id: 1794695
 
 # -----------------------------------------------------------------------------
-# Navigation (order + labels controlled here; no hamburger on desktop)
+# Navigation: top bar, in this order
 # -----------------------------------------------------------------------------
 
-# Primary items shown in the desktop bar AND the mobile floating island.
-nav_primary:
-  - { name: About, url: /, icon: user }
-  - { name: Projects, url: /projects/, icon: grid }
-  - { name: CV, url: /cv/, icon: file }
-  - { name: Publications, url: /publications/, icon: doc }
-
-# How many nav_primary items the mobile island shows before the rest spill into
-# the ⋮ menu. Reorder nav_primary to change WHICH ones make the cut.
-island_max: 3
-
-# Overflow items: shown inline on desktop, tucked into the island's ⋮ popover on
-# mobile (together with anything nav_primary spills past island_max).
-nav_more:
-  - { name: News, url: /news/, icon: bell }
+nav:
+  - { name: About, url: / }
+  - { name: Projects, url: /projects/ }
+  - { name: CV, url: /cv/ }
+  - { name: Publications, url: /publications/ }
+  - { name: News, url: /news/ }
 
 # -----------------------------------------------------------------------------
 # Collections
@@ -72,11 +61,11 @@ collections:
 
 # Project groups are rendered in THIS order.
 # Make sure to include a group for all projects to make them appear.
-# The group with key `research` renders as thread panels; others as cards.
+# Each group is a section on /projects/; projects within it sort by `importance`.
 project_groups:
   - key: quant
     name: Quant Research & AI Engineering
-    # `highlight: true` adds a "Current focus" badge to the group.
+    # `highlight: true` adds a live "Current focus" marker to the group.
     highlight: true
     note: Production analytics, LLM agents, and pricing, hedging, and risk models, built and tested end to end.
   - key: research

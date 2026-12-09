@@ -1,0 +1,37 @@
+# "Focus" rows on the home page, styled like a watchlist.
+#   tick     : a short ticker-style code, 3-4 capitals
+#   name     : the area
+#   text     : what the work asks, in a sentence
+#   evidence : 2-3 short proof points
+
+- tick: QRES
+  name: Quantitative research & backtesting
+  text: Does a strategy's edge survive transaction costs, real market data, and an honest evaluation?
+  evidence:
+    - Backtesting engine · Fennel
+    - Transaction-cost models
+    - Sharpe · Sortino · drawdown APIs
+
+- tick: AGNT
+  name: LLM agents & AI engineering
+  text: What does it take for LLM agents to write, run, and explain quantitative work reliably enough to put in front of users?
+  evidence:
+    - Agentic Backtester
+    - Bedrock AgentCore · MCP
+    - PydanticAI · OpenTelemetry
+
+- tick: DERV
+  name: Pricing, hedging & risk with deep learning
+  text: Where do learned models beat the textbook ones for hedging options, modeling volatility, and catching fraud?
+  evidence:
+    - Deep hedging · Heston
+    - Dupire local vol
+    - Autoencoders
+
+- tick: PHYS
+  name: Theoretical physics
+  text: Ph.D. research on new solutions of gauge theory and gravity, their stability, and how much a black hole's horizon fluctuates.
+  evidence:
+    - 10 papers · PRD · JHEP
+    - Cambridge Part III
+    - Simulations on HPC

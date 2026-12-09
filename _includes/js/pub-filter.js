@@ -1,55 +1,29 @@
-// Publications page: button filter over data-cat ("all" shows everything).
-// Year headings hide when every paper under them is filtered out.
+// Publications: the segmented control filters papers by data-cat.
+// A year heading hides when none of its papers are showing.
 (function () {
-  var buttons = document.querySelectorAll(".pub-filter");
-  var list = document.getElementById("pub-list");
+  var buttons = document.querySelectorAll('.seg__btn');
+  var list = document.getElementById('papers');
   if (!buttons.length || !list) return;
 
-  var pubs = list.querySelectorAll(".pub");
-  var years = list.querySelectorAll(".pub-year");
-  var empty = document.querySelector(".pub-empty");
+  var papers = list.querySelectorAll('.paper');
+  var years = list.querySelectorAll('.papers__year');
+  var empty = document.querySelector('.papers-empty');
 
-  function apply(filter) {
-    var visibleYears = {};
-    var visible = [];
-
-    pubs.forEach(function (pub) {
-      var show = filter === "all" || pub.dataset.cat === filter;
-      pub.hidden = !show;
-      if (show) {
-        visibleYears[pub.dataset.year] = true;
-        visible.push(pub);
-      }
+  function show(filter) {
+    var seen = {};
+    papers.forEach(function (p) {
+      var on = filter === 'all' || p.dataset.cat === filter;
+      p.hidden = !on;
+      if (on) seen[p.dataset.year] = true;
     });
-
-    // Reverse numbering: newest visible row gets the highest number, oldest
-    // gets 1. Recomputed per filter so a filtered list still counts down
-    // contiguously instead of showing gaps.
-    var n = visible.length;
-    visible.forEach(function (pub, i) {
-      var num = pub.querySelector(".pub__num");
-      if (num) num.textContent = n - i;
-    });
-
-    list.dataset.filter = filter;
-
-    years.forEach(function (heading) {
-      heading.hidden = !visibleYears[heading.dataset.year];
-    });
-
-    if (empty) empty.hidden = Object.keys(visibleYears).length > 0;
-
-    buttons.forEach(function (btn) {
-      btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter));
+    years.forEach(function (y) { y.hidden = !seen[y.dataset.year]; });
+    if (empty) empty.hidden = Object.keys(seen).length > 0;
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
     });
   }
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      apply(btn.dataset.filter);
-    });
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.filter); });
   });
-
-  // The numbers only exist once this runs, so paint them for the default view.
-  apply("all");
 })();

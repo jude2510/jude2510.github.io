@@ -1,7 +1,8 @@
 ---
 layout: page
 title: Deep Hedging
-description: "Neural hedging with the volatility regime hidden: within 2% of an oracle that can see it."
+description: "Neural networks that hedge options under transaction costs, here with the volatility regime hidden from them."
+metric: "Within 2% of the regime-aware oracle"
 importance: 3
 featured: true
 thumb: /assets/img/projects/thumbs/thumb-deep-hedging.jpg

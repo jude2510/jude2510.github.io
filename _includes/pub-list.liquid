@@ -1,28 +1,17 @@
 {%- comment -%}
-  Publications from _data/publications.yml.
-
-  include.selected == true → only `selected: true` entries, flat, no filters.
-  Otherwise → filter buttons + year-grouped list.
-
-  Filter bucket is derived from `type` (see pub-item.liquid):
-    journal (default) · preprint · proceedings · thesis
-  Buttons only appear for buckets that have at least one entry.
+  Papers from _data/publications.yml.
+  include.selected → only `selected: true`, compact, no filters.
+  Otherwise → a filter control (one button per type that has papers) and the
+  list grouped by year, newest first.
 {%- endcomment -%}
 {%- assign all = site.data.publications -%}
 
 {%- if include.selected -%}
-  <div class="pubs">
-    {%- for p in all -%}
-      {%- if p.selected -%}{% include pub-item.liquid p=p compact=true %}{%- endif -%}
-    {%- endfor -%}
+  <div class="papers papers--compact">
+    {%- for p in all -%}{%- if p.selected -%}{% include pub-item.liquid p=p compact=true %}{%- endif -%}{%- endfor -%}
   </div>
-
 {%- else -%}
-  {%- comment -%} Count each category so the buttons can show totals. {%- endcomment -%}
-  {%- assign n_journal = 0 -%}
-  {%- assign n_preprint = 0 -%}
-  {%- assign n_proceedings = 0 -%}
-  {%- assign n_thesis = 0 -%}
+  {%- assign n_journal = 0 -%}{%- assign n_preprint = 0 -%}{%- assign n_proceedings = 0 -%}{%- assign n_thesis = 0 -%}
   {%- for p in all -%}
     {%- case p.type -%}
     {%- when 'preprint' -%}{% assign n_preprint = n_preprint | plus: 1 %}
@@ -32,32 +21,20 @@
     {%- endcase -%}
   {%- endfor -%}
 
-  {%- comment -%}
-    No stray whitespace inside the buttons — a newline before the label renders
-    as a leading space and offsets the text inside the chip.
-  {%- endcomment -%}
-  <div class="pub-filters" role="group" aria-label="Filter publications by type">
-    <button class="pub-filter" type="button" data-filter="all" aria-pressed="true"><span>All</span><span class="pub-filter__count">{{ all.size }}</span></button>
-    {%- if n_journal > 0 %}<button class="pub-filter" type="button" data-filter="journal" aria-pressed="false"><span>Journal</span><span class="pub-filter__count">{{ n_journal }}</span></button>{% endif -%}
-    {%- if n_preprint > 0 %}<button class="pub-filter" type="button" data-filter="preprint" aria-pressed="false"><span>Preprint</span><span class="pub-filter__count">{{ n_preprint }}</span></button>{% endif -%}
-    {%- if n_proceedings > 0 %}<button class="pub-filter" type="button" data-filter="proceedings" aria-pressed="false"><span>Proceedings</span><span class="pub-filter__count">{{ n_proceedings }}</span></button>{% endif -%}
-    {%- if n_thesis > 0 %}<button class="pub-filter" type="button" data-filter="thesis" aria-pressed="false"><span>Thesis</span><span class="pub-filter__count">{{ n_thesis }}</span></button>{% endif -%}
+  <div class="seg" role="group" aria-label="Filter by type">
+    <button class="seg__btn" type="button" data-filter="all" aria-pressed="true">All<span class="seg__n">{{ all.size }}</span></button>
+    {%- if n_journal > 0 %}<button class="seg__btn" type="button" data-filter="journal" aria-pressed="false">Journal<span class="seg__n">{{ n_journal }}</span></button>{% endif -%}
+    {%- if n_preprint > 0 %}<button class="seg__btn" type="button" data-filter="preprint" aria-pressed="false">Preprint<span class="seg__n">{{ n_preprint }}</span></button>{% endif -%}
+    {%- if n_proceedings > 0 %}<button class="seg__btn" type="button" data-filter="proceedings" aria-pressed="false">Proceedings<span class="seg__n">{{ n_proceedings }}</span></button>{% endif -%}
+    {%- if n_thesis > 0 %}<button class="seg__btn" type="button" data-filter="thesis" aria-pressed="false">Thesis<span class="seg__n">{{ n_thesis }}</span></button>{% endif -%}
   </div>
 
   {%- assign years = all | map: "year" | uniq | sort | reverse -%}
-  {%- comment -%}
-    data-filter mirrors the pressed chip so CSS can show the category label
-    under "All" only. The numbers in .pub__num are written by pub-filter.js:
-    they count DOWN over the currently visible rows, so the newest paper always
-    carries the highest number and the list ends at 1.
-  {%- endcomment -%}
-  <div class="pubs" id="pub-list" data-filter="all">
+  <div class="papers" id="papers">
     {%- for y in years -%}
-      <h2 class="pub-year" data-year="{{ y }}">{{ y }}</h2>
-      {%- for p in all -%}
-        {%- if p.year == y -%}{% include pub-item.liquid p=p numbered=true %}{%- endif -%}
-      {%- endfor -%}
+      <h2 class="papers__year" data-year="{{ y }}">{{ y }}</h2>
+      {%- for p in all -%}{%- if p.year == y -%}{% include pub-item.liquid p=p %}{%- endif -%}{%- endfor -%}
     {%- endfor -%}
   </div>
-  <p class="pub-empty" hidden>No publications in this category.</p>
+  <p class="papers-empty" hidden>No papers of this type.</p>
 {%- endif -%}

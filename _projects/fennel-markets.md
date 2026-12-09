@@ -1,7 +1,8 @@
 ---
 layout: page
 title: Portfolio Analytics & AI at Fennel Markets
-description: "Production portfolio-analytics APIs, a five-strategy backtesting engine, and AI portfolio insights."
+description: "Portfolio-performance APIs, a backtesting engine, and AI portfolio insights for a retail investing app."
+metric: "Production APIs · 5-strategy backtester"
 importance: 2
 group: quant
 topics:

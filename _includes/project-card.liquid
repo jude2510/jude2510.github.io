@@ -1,25 +1,20 @@
 {%- comment -%}
-  Project card. Expects include.project.
-  include.media=true shows the project's `thumb:` image (16:10, set in its front
-  matter) above the text. The home page's Selected Projects passes it; the
-  /projects/ grid does not, so every card there stays the same height.
+  Project tile for the home page. Expects include.project.
+  Uses front matter: title, thumb (16:10 image), thumb_alt, metric, description, topics.
 {%- endcomment -%}
 {%- assign proj = include.project -%}
-<a class="card" href="{{ proj.url | relative_url }}">
-  {%- if include.media and proj.thumb -%}
-    <div class="card__media card__media--plot">
-      <img src="{{ proj.thumb | relative_url }}" alt="{{ proj.thumb_alt | default: proj.title }}" loading="lazy" width="1200" height="750">
-    </div>
+<a class="tile" href="{{ proj.url | relative_url }}">
+  {%- if proj.thumb -%}
+    <div class="tile__media"><img src="{{ proj.thumb | relative_url }}" alt="{{ proj.thumb_alt | default: proj.title }}" loading="lazy" width="1200" height="750"></div>
   {%- endif -%}
-  <div class="card__body">
-    <h3 class="card__title">{{ proj.title }}</h3>
+  <div class="tile__body">
+    <h3 class="tile__title">{{ proj.title }}</h3>
+    {%- if proj.metric -%}<p class="tile__metric">{{ proj.metric }}</p>{%- endif -%}
+    <p class="tile__desc">{{ proj.description | strip_html | escape }}</p>
     {%- if proj.topics -%}
-      <ul class="card__topics">
-        {%- for topic in proj.topics limit: 3 -%}
-          <li class="topic">{{ topic }}</li>
-        {%- endfor -%}
+      <ul class="chips">
+        {%- for topic in proj.topics limit: 3 -%}<li class="chip">{{ topic }}</li>{%- endfor -%}
       </ul>
     {%- endif -%}
-    <p class="card__desc">{{ proj.description | strip_html | escape }}</p>
   </div>
 </a>
