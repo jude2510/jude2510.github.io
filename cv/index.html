@@ -32,25 +32,21 @@
           "item": "https://jude2510.github.io/cv/"
         }]
     }
-  </script><!-- Emoji favicon, no image asset needed -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
+  </script><!-- Favicon: a JP monogram, drawn inline -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0d10'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2334d399'%3EJP%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0d10">
 
-  <!-- Set theme before paint to avoid a flash -->
+  <!-- Theme before first paint. Dark unless the reader chose light. -->
   <script>
     (function () {
       var t;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') {
-        // No explicit choice yet — follow the OS/browser preference.
-        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
     })();
   </script>
 
-  <!-- Fetch the display font in parallel with the CSS instead of after it -->
-  <link rel="preload" href="/assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
-
+  <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
 
   <!-- Instant navigation: the browser fully renders a same-origin page once a
@@ -72,148 +68,224 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="site">
-    <header class="topbar">
-  <div class="topbar__inner"><a class="brand" href="/">Jude Pereira</a><nav class="topnav" aria-label="Primary"><a href="/"
-   class=""
-   ><span>About</span>
-</a>
-<a href="/projects/"
-   class=""
-   ><span>Projects</span>
-</a>
-<a href="/cv/"
-   class=" is-active"
-   aria-current="page"><span>CV</span>
-</a>
-<a href="/publications/"
-   class=""
-   ><span>Publications</span>
-</a>
-<a href="/news/"
-   class=""
-   ><span>News</span>
-</a>
-<button class="theme-toggle" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle color theme">
-        <span class="icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-        <span class="icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-      </button>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+  <div class="wrap bar__inner">
+    <a class="bar__brand" href="/" aria-label="Jude Pereira, home">
+      <span class="bar__mark" aria-hidden="true">JP</span>
+      <span>Jude Pereira</span>
+    </a>
+    <nav class="bar__nav" aria-label="Main"><a class="bar__link" href="/">About</a><a class="bar__link" href="/projects/">Projects</a><a class="bar__link" href="/cv/" aria-current="page">CV</a><a class="bar__link" href="/publications/">Publications</a><a class="bar__link" href="/news/">News</a></nav>
+    <button class="bar__theme" id="theme-toggle" type="button" aria-label="Switch between dark and light">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
 </header>
 
-<!-- Mobile floating island --><nav class="island" id="island" aria-label="Primary mobile">
-  <div class="island__popover" id="island-more-panel" role="menu"><a href="/publications/"
-   class=""
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span>Publications</span>
-</a>
-<a href="/news/"
-   class=""
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>News</span>
-</a>
-<div class="island__divider"></div><button type="button" role="menuitem" id="theme-toggle-m">
-      <span class="icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-      <span class="icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-      <span>theme</span>
-    </button>
-  </div>
-
-  <div class="island__bar"><a href="/"
-   class="island__item"
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-5 8-5s8 1.7 8 5"/></svg><span>About</span>
-</a>
-<a href="/projects/"
-   class="island__item"
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projects</span>
-</a>
-<a href="/cv/"
-   class="island__item is-active"
-   aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="4" y="5" width="16" height="17" rx="2"/><path d="M8 11h8M8 15h5"/></svg><span>CV</span>
-</a>
-<button type="button" class="island__item island__more" id="island-more"
-            aria-expanded="false" aria-controls="island-more-panel"
-            aria-label="More navigation">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
-    </button>
-  </div>
-</nav>
-
-    <main class="content" id="main" tabindex="-1">
-      <div class="container">
-        <div class="page-header">
-  <h1>CV</h1><div class="cv-download">
-    <a class="btn" href="/assets/pdf/Jude_Pereira_Resume.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Download résumé
-    </a>
-    <a class="btn btn--quiet" href="/assets/pdf/Jude_Pereira_CV.pdf" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg> Academic CV
-    </a>
-  </div></div><section class="cv-block">
-  <h2>General Information</h2><dl class="cv-map"><dt>Name</dt><dd>Jude Pereira</dd><dt>Current role</dt><dd>Quantitative Research / AI Engineer Intern, <a href="https://fennel.com" target="_blank" rel="noopener">Fennel Markets</a></dd><dt>Education</dt><dd>Ph.D. candidate in Physics, Arizona State University (expected Spring 2027)</dd><dt>Availability</dt><dd>Full-time from Spring 2027, right after my Ph.D. defense</dd><dt>Location</dt><dd>Tempe, Arizona (open to relocation)</dd><dt>Email</dt><dd><a href="mailto:jude.pereira@asu.edu">jude.pereira@asu.edu</a></dd></dl></section><section class="cv-block">
-  <h2>Interests</h2><div class="cv-list">
-      <ul><li><b>Quant research & AI:</b> Systematic strategy research and backtesting, transaction-cost modeling, portfolio analytics, derivatives pricing and hedging, volatility modeling, deep learning, and LLM agents in production.</li><li><b>Theoretical physics:</b> Classical solutions and stability in non-Abelian gauge theory; quantum fluctuations of black-hole horizons; asymptotic symmetries of flat spacetime; numerical simulation of topological defects.</li></ul>
-    </div></section><section class="cv-block">
-  <h2>Experience</h2><ul class="timeline"><li class="timeline__item">
-        <p class="timeline__title">Quantitative Research / AI Engineer Intern — Fennel Markets <span class="timeline__year">· May 2026 - Present</span></p><p class="timeline__desc">Remote, USA</p><div class="timeline__desc"><ul><li>Built production public API endpoints for portfolio performance analytics (TWRR, Sharpe and Sortino ratios, alpha, beta, maximum drawdown) and a backtesting engine with five trading strategies and transaction-cost modeling.</li><li>Shipped personalized insight cards for the AI portfolio feed and multi-account Wealth Hub using FactSet market data; instrumented the PydanticAI agent on Bedrock AgentCore with OpenTelemetry and Datadog for per-user tracing.</li><li>Built the in-house referral program on Stripe and DynamoDB, from vendor evaluation to production, and the backend for the Sharely partner integration.</li></ul></div></li><li class="timeline__item">
-        <p class="timeline__title">Graduate Research and Teaching Assistant — Arizona State University <span class="timeline__year">· Aug 2021 - Present</span></p><p class="timeline__desc">Department of Physics · Tempe, Arizona</p><div class="timeline__desc"><ul><li>Found new solutions to the Yang–Mills equations and proved their stability, resulting in three Physical Review D papers.</li><li>Computed quantum gravitational fluctuations of black-hole horizons and showed they are far larger than the Planck scale.</li><li>Teaching assistant for 20 university courses over five years.</li></ul></div></li></ul></section><section class="cv-block">
-  <h2>Selected Projects</h2><ul class="timeline"><li class="timeline__item">
-        <p class="timeline__title"><a href="/projects/agentic-backtester/">Agentic Backtester</a></p><p class="timeline__desc">Personal project · Amazon Bedrock AgentCore, PydanticAI, AWS CDK</p><div class="timeline__desc">Public web app where LLM agents turn a plain-English strategy into Backtrader code, backtest it on real market data, and report the results. Replaced an LLM orchestrator with a fixed pipeline (under a minute per backtest, 88% fewer input tokens) and added sandboxing, a market-data pipeline, and cost controls.</div></li><li class="timeline__item">
-        <p class="timeline__title"><a href="/projects/deep-hedging/">Deep Hedging</a> <span class="timeline__year">· May 2026 - Jul 2026</span></p><p class="timeline__desc">The Erdős Institute Quant Finance Boot Camp</p><div class="timeline__desc">Team project on neural-network hedging under transaction costs. I built the Markov-switching volatility experiments, where a recurrent network that never sees the regime comes within 2% of the regime-aware Markov-delta oracle on CVaR. Team results include 53% lower mean P&L loss than Black–Scholes delta at 1% costs.</div></li><li class="timeline__item">
-        <p class="timeline__title"><a href="/projects/price-with-a-smile/">Price with a Smile: Local Volatility Surface & Backtest</a> <span class="timeline__year">· Aug 2025 - Nov 2025</span></p><p class="timeline__desc">The Erdős Institute Quant Finance Boot Camp · Top project</p><div class="timeline__desc">Arbitrage-free option surface, Dupire local volatility, and Crank–Nicolson PDE pricing on real SPX options; HPC cut a monthly backtest from 5 hours to 12 minutes.</div></li><li class="timeline__item">
-        <p class="timeline__title"><a href="/projects/fraud-detection/">Fraud Detection with Deep Learning</a> <span class="timeline__year">· May 2025 - Aug 2025</span></p><p class="timeline__desc">The Erdős Institute Deep Learning Boot Camp · First prize</p><div class="timeline__desc">Led a team of five building an unsupervised autoencoder for card fraud: 0.802 ROC-AUC, 71.8% recall, and 34.6% precision, beating statistical and ML baselines.</div></li></ul></section><section class="cv-block">
-  <h2>Skills</h2><dl class="cv-map"><dt>Programming</dt><dd>Python, SQL, Julia, R, Fortran, MATLAB, LaTeX, Git</dd><dt>Quant finance</dt><dd>Backtesting, systematic strategy and signal research, execution- and transaction-cost analysis, portfolio analytics, Black–Scholes–Merton, Greeks and hedging, local (Dupire) and stochastic (Heston) volatility, interest-rate models, derivatives pricing, VaR and CVaR, portfolio optimization, CAPM</dd><dt>ML & AI</dt><dd>Bayesian inference, regression, CNNs, RNNs/LSTMs, VAEs, transformers (KV caching, attention variants, RoPE, mixture of experts, LoRA fine-tuning, fast decoding), diffusion models, reinforcement learning, multi-agent systems, LLM agents and tool use, LLM evaluation</dd><dt>Cloud & backend</dt><dd>AWS (Lambda, DynamoDB, Bedrock, AgentCore, SageMaker), Terraform, PostgreSQL, GraphQL, Protocol Buffers, OpenAPI, FastAPI, Pydantic</dd><dt>Libraries</dt><dd>NumPy, SciPy, pandas, Matplotlib, scikit-learn, PyTorch, TensorFlow</dd><dt>Scientific computing</dt><dd>Numerical integration (RK4), mesh-based simulations, PDE solvers (Crank–Nicolson), HPC on the ASU Sol supercomputer with Slurm job arrays and parameter sweeps</dd></dl></section><section class="cv-block">
-  <h2>Education</h2><ul class="timeline"><li class="timeline__item">
-        <p class="timeline__title">Ph.D. in Physics <span class="timeline__year">· 2021 - 2027 (expected)</span></p><p class="timeline__desc">Arizona State University · Advisor - Prof. Tanmay Vachaspati</p><div class="timeline__desc"><ul><li>GPA: <b>3.93</b> / 4.00.</li><li>Coursework includes Quantum Field Theory, General Relativity, Statistical Physics, Cosmology, Bayesian Statistics, Machine Learning, Deep Learning, and Advanced Deep Learning.</li></ul></div></li><li class="timeline__item">
-        <p class="timeline__title">Master of Advanced Study in Applied Mathematics (Part III) <span class="timeline__year">· 2018 - 2019</span></p><p class="timeline__desc">University of Cambridge, St. Edmund's College · Cambridge Trust Scholar</p><div class="timeline__desc"><ul><li>Pass with Merit.</li><li>Courses on Quantum Field Theory, General Relativity, String Theory, Black Holes, Advanced Cosmology, Statistical Field Theory, and Quantum Information.</li></ul></div></li><li class="timeline__item">
-        <p class="timeline__title">B.Tech. in Engineering Physics <span class="timeline__year">· 2014 - 2018</span></p><p class="timeline__desc">National Institute of Technology Calicut, India</p><div class="timeline__desc"><ul><li>GPA: <b>9.19</b> / 10.</li></ul></div></li></ul></section><section class="cv-block">
-  <h2>Honors and Awards</h2><ul class="timeline"><li class="timeline__item">
-        <p class="timeline__title">Top Project, The Erdős Institute Quantitative Finance Boot Camp — <a href="https://www.erdosinstitute.org/certificates/fall-2025/quant-finance-boot-camp/jude-pereira/22f7e94f-62be-49ba-b962-7caea3c96bc3" target="_blank" rel="noopener">certificate</a> <span class="timeline__year">· Fall 2025</span></p></li><li class="timeline__item">
-        <p class="timeline__title">First Prize, The Erdős Institute Deep Learning Boot Camp — <a href="https://www.erdosinstitute.org/certificates/summer-2025/deep-learning-boot-camp/jude-pereira/c28e1241-92a0-4940-9731-483fec9144c3" target="_blank" rel="noopener">certificate</a> <span class="timeline__year">· Summer 2025</span></p></li><li class="timeline__item">
-        <p class="timeline__title">Graduate College Completion Fellowship, Arizona State University <span class="timeline__year">· 2026 - 2027</span></p></li><li class="timeline__item">
-        <p class="timeline__title">Physics Milestone Completion Award, ASU Department of Physics <span class="timeline__year">· Spring 2025, Spring 2026, Fall 2026</span></p></li><li class="timeline__item">
-        <p class="timeline__title">Physics Graduate Accomplishment Award, ASU Department of Physics <span class="timeline__year">· 2025</span></p></li><li class="timeline__item">
-        <p class="timeline__title">Summer University Graduate Fellowship, ASU Department of Physics <span class="timeline__year">· 2022, 2023, 2024</span></p></li><li class="timeline__item">
-        <p class="timeline__title">Selected participant, Theoretical Advanced Study Institute (TASI), University of Colorado Boulder <span class="timeline__year">· 2023</span></p></li><li class="timeline__item">
-        <p class="timeline__title">Peter Kishor Chand Anand Cambridge Scholarship, Cambridge Trust <span class="timeline__year">· 2018</span></p></li></ul></section><section class="cv-block">
-  <h2>Physics Research Projects</h2><ul class="timeline"><li class="timeline__item">
-        <p class="timeline__title">Numerical evolution and fragmentation of relativistic domain walls <span class="timeline__year">· Jul 2026 - Present</span></p><p class="timeline__desc">ASU · with Prof. Tanmay Vachaspati</p><div class="timeline__desc">Python framework for Nambu–Goto domain walls on triangulated meshes with RK4 integration and computational topology, run on the ASU Sol supercomputer.</div></li><li class="timeline__item">
-        <p class="timeline__title">Quantum uncertainty of the black hole horizon <span class="timeline__year">· Aug 2022 - Present</span></p><p class="timeline__desc">ASU · with Prof. Maulik Parikh</p><div class="timeline__desc">Computed the quantum gravitational uncertainty in horizon area; now evaluating the uncertainty in the horizon radius.</div></li><li class="timeline__item">
-        <p class="timeline__title">Flux tubes in non-Abelian gauge theories <span class="timeline__year">· May 2022 - Present</span></p><p class="timeline__desc">ASU · with Prof. Tanmay Vachaspati</p><div class="timeline__desc">Constructing electric flux tube solutions in classical non-Abelian gauge theory and analyzing their stability.</div></li><li class="timeline__item">
-        <p class="timeline__title">Double null gauge for flat space holography <span class="timeline__year">· Jun 2020 - Apr 2023</span></p><p class="timeline__desc">Remote collaboration with Prof. Chethan Krishnan, IISc Bangalore</p><div class="timeline__desc">Developed a double null gauge for asymptotically flat spacetime and found new asymptotic symmetries beyond supertranslations and superrotations.</div></li></ul></section><section class="cv-block">
-  <h2>Conferences and Talks</h2><ul class="timeline"><li class="timeline__item">
-        <p class="timeline__title">The Geometry of Machine Learning <span class="timeline__year">· Sep 2025</span></p><p class="timeline__desc">Center of Mathematical Sciences and Applications, Harvard University</p></li><li class="timeline__item">
-        <p class="timeline__title">Unexciting solutions in exciting theories (Grad2Grad talk) <span class="timeline__year">· Apr 2025</span></p><p class="timeline__desc">Arizona State University</p></li><li class="timeline__item">
-        <p class="timeline__title">New Gravitational Null Memories <span class="timeline__year">· Apr 2025</span></p><p class="timeline__desc">Southwest Strings 2025, Utah State University</p></li><li class="timeline__item">
-        <p class="timeline__title">A Double Null Approach to Flat Space Holography (invited talk) <span class="timeline__year">· Oct 2024</span></p><p class="timeline__desc">University of Texas at Austin</p></li><li class="timeline__item">
-        <p class="timeline__title">Exciting Solutions in Unexciting Backgrounds <span class="timeline__year">· Oct 2024</span></p><p class="timeline__desc">APS Four Corners Meeting 2024, Northern Arizona University</p></li><li class="timeline__item">
-        <p class="timeline__title">Quantum Width of the Black Hole Horizon <span class="timeline__year">· Mar 2024</span></p><p class="timeline__desc">Pacific Coast Gravity Meeting 2024, UC Santa Barbara</p></li><li class="timeline__item">
-        <p class="timeline__title">Quantum Width of the Black Hole Horizon <span class="timeline__year">· Mar 2024</span></p><p class="timeline__desc">Southwest Strings 2024, Texas A&M University</p></li><li class="timeline__item">
-        <p class="timeline__title">Celestial Holography Kickoff Workshop <span class="timeline__year">· Oct 2023</span></p><p class="timeline__desc">Harvard University</p></li><li class="timeline__item">
-        <p class="timeline__title">Gong show talk <span class="timeline__year">· Jul 2023</span></p><p class="timeline__desc">Strings 2023, Perimeter Institute for Theoretical Physics</p></li><li class="timeline__item">
-        <p class="timeline__title">Old Schwarzschild in a New Bottle <span class="timeline__year">· Apr 2023</span></p><p class="timeline__desc">Pacific Coast Gravity Meeting 2023, Caltech</p></li><li class="timeline__item">
-        <p class="timeline__title">Old Schwarzschild in a New Bottle <span class="timeline__year">· Mar 2023</span></p><p class="timeline__desc">Southwest Strings Meeting 2023, University of Arizona</p></li><li class="timeline__item">
-        <p class="timeline__title">Stability analysis of non-Abelian electric fields <span class="timeline__year">· Oct 2022</span></p><p class="timeline__desc">APS Four Corners Meeting 2022, University of New Mexico</p></li><li class="timeline__item">
-        <p class="timeline__title">A New Gauge for Flat Space <span class="timeline__year">· Apr 2022</span></p><p class="timeline__desc">Southwest Strings Meeting 2022, UT Austin</p></li><li class="timeline__item">
-        <p class="timeline__title">A New Gauge for Flat Space <span class="timeline__year">· Mar 2022</span></p><p class="timeline__desc">Pacific Coast Gravity Meeting 2022, UC Davis</p></li></ul></section><section class="cv-block">
-  <h2>Teaching</h2><ul class="timeline"><li class="timeline__item">
-        <p class="timeline__title">Math Methods for Physics I (PHY 202) and II (PHY 302) <span class="timeline__year">· Fall 2024 - Spring 2026</span></p><p class="timeline__desc">Arizona State University</p></li><li class="timeline__item">
-        <p class="timeline__title">University Physics Lab with Python, for physics majors (PHY 122) <span class="timeline__year">· Fall 2023 - Spring 2024</span></p><p class="timeline__desc">Arizona State University</p></li><li class="timeline__item">
-        <p class="timeline__title">Programming for Physicists with Python (PHY 202) <span class="timeline__year">· Summer 2022</span></p><p class="timeline__desc">Arizona State University</p></li><li class="timeline__item">
-        <p class="timeline__title">University Physics Lab, for engineering majors (PHY 122) <span class="timeline__year">· Fall 2021 - Spring 2023</span></p><p class="timeline__desc">Arizona State University</p></li></ul></section><section class="cv-block">
-  <h2>Certifications</h2><div class="cv-list">
-      <ul><li>Quantitative Finance Boot Camp, The Erdős Institute (2025–26)</li><li>Deep Learning Boot Camp, The Erdős Institute (2025)</li><li><a href="https://coursera.org/verify/X8EYWCWVZFQG" target="_blank" rel="noopener">Financial Engineering and Risk Management</a> (Coursera)</li><li><a href="https://coursera.org/verify/0UY5FRO1MVHR" target="_blank" rel="noopener">Pricing Options with Mathematical Models</a> (Coursera)</li><li><a href="https://coursera.org/verify/specialization/4YPZFOG7VPX1" target="_blank" rel="noopener">Deep Learning Specialization</a> (Coursera)</li><li>AWS Cloud Practitioner Essentials</li></ul>
-    </div></section>
-      </div>
-    </main>
-    <footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Jude Pereira</span>
-    <span>Built with <a href="https://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a> · Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></span>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <header class="head">
+  <h1>CV</h1><p class="head__lead">Experience, projects, skills, and education.</p><div class="head__actions">
+    <a class="btn btn--primary" href="/assets/pdf/Jude_Pereira_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Résumé (PDF)</span></a>
+    <a class="btn" href="/assets/pdf/Jude_Pereira_CV.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Academic CV (PDF)</span></a>
+  </div></header><section class="sec">
+  <h2 class="label sec__label">General Information</h2>
+  <div><dl class="kv"><dt>Name</dt><dd>Jude Pereira</dd><dt>Current role</dt><dd>Quantitative Research / AI Engineer Intern, <a href="https://fennel.com" target="_blank" rel="noopener">Fennel Markets</a></dd><dt>Education</dt><dd>Ph.D. candidate in Physics, Arizona State University (expected Spring 2027)</dd><dt>Availability</dt><dd>Full-time from Spring 2027, right after my Ph.D. defense</dd><dt>Location</dt><dd>Tempe, Arizona (open to relocation)</dd><dt>Email</dt><dd><a href="mailto:jude.pereira@asu.edu">jude.pereira@asu.edu</a></dd></dl></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Interests</h2>
+  <div><ul class="plain"><li><b>Quant research & AI:</b> Systematic strategy research and backtesting, transaction-cost modeling, portfolio analytics, derivatives pricing and hedging, volatility modeling, deep learning, and LLM agents in production.</li><li><b>Theoretical physics:</b> Classical solutions and stability in non-Abelian gauge theory; quantum fluctuations of black-hole horizons; asymptotic symmetries of flat spacetime; numerical simulation of topological defects.</li></ul></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Experience</h2>
+  <div><ol class="tt"><li class="tt__item">
+          <span class="tt__when">May 2026 - Present</span>
+          <div>
+            <h3 class="tt__title">Quantitative Research / AI Engineer Intern — Fennel Markets</h3><p class="tt__where">Remote, USA</p><div class="tt__desc"><ul><li>Built production public API endpoints for portfolio performance analytics (TWRR, Sharpe and Sortino ratios, alpha, beta, maximum drawdown) and a backtesting engine with five trading strategies and transaction-cost modeling.</li><li>Shipped personalized insight cards for the AI portfolio feed and multi-account Wealth Hub using FactSet market data; instrumented the PydanticAI agent on Bedrock AgentCore with OpenTelemetry and Datadog for per-user tracing.</li><li>Built the in-house referral program on Stripe and DynamoDB, from vendor evaluation to production, and the backend for the Sharely partner integration.</li></ul></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Aug 2021 - Present</span>
+          <div>
+            <h3 class="tt__title">Graduate Research and Teaching Assistant — Arizona State University</h3><p class="tt__where">Department of Physics · Tempe, Arizona</p><div class="tt__desc"><ul><li>Found new solutions to the Yang–Mills equations and proved their stability, resulting in three Physical Review D papers.</li><li>Computed quantum gravitational fluctuations of black-hole horizons and showed they are far larger than the Planck scale.</li><li>Teaching assistant for 20 university courses over five years.</li></ul></div></div>
+        </li></ol></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Selected Projects</h2>
+  <div><ol class="tt"><li class="tt__item">
+          <span class="tt__when"></span>
+          <div>
+            <h3 class="tt__title"><a href="/projects/agentic-backtester/">Agentic Backtester</a></h3><p class="tt__where">Personal project · Amazon Bedrock AgentCore, PydanticAI, AWS CDK</p><div class="tt__desc"><p>Public web app where LLM agents turn a plain-English strategy into Backtrader code, backtest it on real market data, and report the results. Replaced an LLM orchestrator with a fixed pipeline (under a minute per backtest, 88% fewer input tokens) and added sandboxing, a market-data pipeline, and cost controls.</p></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">May 2026 - Jul 2026</span>
+          <div>
+            <h3 class="tt__title"><a href="/projects/deep-hedging/">Deep Hedging</a></h3><p class="tt__where">The Erdős Institute Quant Finance Boot Camp</p><div class="tt__desc"><p>Team project on neural-network hedging under transaction costs. I built the Markov-switching volatility experiments, where a recurrent network that never sees the regime comes within 2% of the regime-aware Markov-delta oracle on CVaR. Team results include 53% lower mean P&L loss than Black–Scholes delta at 1% costs.</p></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Aug 2025 - Nov 2025</span>
+          <div>
+            <h3 class="tt__title"><a href="/projects/price-with-a-smile/">Price with a Smile: Local Volatility Surface & Backtest</a></h3><p class="tt__where">The Erdős Institute Quant Finance Boot Camp · Top project</p><div class="tt__desc"><p>Arbitrage-free option surface, Dupire local volatility, and Crank–Nicolson PDE pricing on real SPX options; HPC cut a monthly backtest from 5 hours to 12 minutes.</p></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">May 2025 - Aug 2025</span>
+          <div>
+            <h3 class="tt__title"><a href="/projects/fraud-detection/">Fraud Detection with Deep Learning</a></h3><p class="tt__where">The Erdős Institute Deep Learning Boot Camp · First prize</p><div class="tt__desc"><p>Led a team of five building an unsupervised autoencoder for card fraud: 0.802 ROC-AUC, 71.8% recall, and 34.6% precision, beating statistical and ML baselines.</p></div></div>
+        </li></ol></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Skills</h2>
+  <div><dl class="kv"><dt>Programming</dt><dd>Python, SQL, Julia, R, Fortran, MATLAB, LaTeX, Git</dd><dt>Quant finance</dt><dd>Backtesting, systematic strategy and signal research, execution- and transaction-cost analysis, portfolio analytics, Black–Scholes–Merton, Greeks and hedging, local (Dupire) and stochastic (Heston) volatility, interest-rate models, derivatives pricing, VaR and CVaR, portfolio optimization, CAPM</dd><dt>ML & AI</dt><dd>Bayesian inference, regression, CNNs, RNNs/LSTMs, VAEs, transformers (KV caching, attention variants, RoPE, mixture of experts, LoRA fine-tuning, fast decoding), diffusion models, reinforcement learning, multi-agent systems, LLM agents and tool use, LLM evaluation</dd><dt>Cloud & backend</dt><dd>AWS (Lambda, DynamoDB, Bedrock, AgentCore, SageMaker), Terraform, PostgreSQL, GraphQL, Protocol Buffers, OpenAPI, FastAPI, Pydantic</dd><dt>Libraries</dt><dd>NumPy, SciPy, pandas, Matplotlib, scikit-learn, PyTorch, TensorFlow</dd><dt>Scientific computing</dt><dd>Numerical integration (RK4), mesh-based simulations, PDE solvers (Crank–Nicolson), HPC on the ASU Sol supercomputer with Slurm job arrays and parameter sweeps</dd></dl></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Education</h2>
+  <div><ol class="tt"><li class="tt__item">
+          <span class="tt__when">2021 - 2027 (expected)</span>
+          <div>
+            <h3 class="tt__title">Ph.D. in Physics</h3><p class="tt__where">Arizona State University · Advisor - Prof. Tanmay Vachaspati</p><div class="tt__desc"><ul><li>GPA: <b>3.93</b> / 4.00.</li><li>Coursework includes Quantum Field Theory, General Relativity, Statistical Physics, Cosmology, Bayesian Statistics, Machine Learning, Deep Learning, and Advanced Deep Learning.</li></ul></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">2018 - 2019</span>
+          <div>
+            <h3 class="tt__title">Master of Advanced Study in Applied Mathematics (Part III)</h3><p class="tt__where">University of Cambridge, St. Edmund's College · Cambridge Trust Scholar</p><div class="tt__desc"><ul><li>Pass with Merit.</li><li>Courses on Quantum Field Theory, General Relativity, String Theory, Black Holes, Advanced Cosmology, Statistical Field Theory, and Quantum Information.</li></ul></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">2014 - 2018</span>
+          <div>
+            <h3 class="tt__title">B.Tech. in Engineering Physics</h3><p class="tt__where">National Institute of Technology Calicut, India</p><div class="tt__desc"><ul><li>GPA: <b>9.19</b> / 10.</li></ul></div></div>
+        </li></ol></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Honors and Awards</h2>
+  <div><ol class="tt"><li class="tt__item">
+          <span class="tt__when">Fall 2025</span>
+          <div>
+            <h3 class="tt__title">Top Project, The Erdős Institute Quantitative Finance Boot Camp — <a href="https://www.erdosinstitute.org/certificates/fall-2025/quant-finance-boot-camp/jude-pereira/22f7e94f-62be-49ba-b962-7caea3c96bc3" target="_blank" rel="noopener">certificate</a></h3></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Summer 2025</span>
+          <div>
+            <h3 class="tt__title">First Prize, The Erdős Institute Deep Learning Boot Camp — <a href="https://www.erdosinstitute.org/certificates/summer-2025/deep-learning-boot-camp/jude-pereira/c28e1241-92a0-4940-9731-483fec9144c3" target="_blank" rel="noopener">certificate</a></h3></div>
+        </li><li class="tt__item">
+          <span class="tt__when">2026 - 2027</span>
+          <div>
+            <h3 class="tt__title">Graduate College Completion Fellowship, Arizona State University</h3></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Spring 2025, Spring 2026, Fall 2026</span>
+          <div>
+            <h3 class="tt__title">Physics Milestone Completion Award, ASU Department of Physics</h3></div>
+        </li><li class="tt__item">
+          <span class="tt__when">2025</span>
+          <div>
+            <h3 class="tt__title">Physics Graduate Accomplishment Award, ASU Department of Physics</h3></div>
+        </li><li class="tt__item">
+          <span class="tt__when">2022, 2023, 2024</span>
+          <div>
+            <h3 class="tt__title">Summer University Graduate Fellowship, ASU Department of Physics</h3></div>
+        </li><li class="tt__item">
+          <span class="tt__when">2023</span>
+          <div>
+            <h3 class="tt__title">Selected participant, Theoretical Advanced Study Institute (TASI), University of Colorado Boulder</h3></div>
+        </li><li class="tt__item">
+          <span class="tt__when">2018</span>
+          <div>
+            <h3 class="tt__title">Peter Kishor Chand Anand Cambridge Scholarship, Cambridge Trust</h3></div>
+        </li></ol></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Physics Research Projects</h2>
+  <div><ol class="tt"><li class="tt__item">
+          <span class="tt__when">Jul 2026 - Present</span>
+          <div>
+            <h3 class="tt__title">Numerical evolution and fragmentation of relativistic domain walls</h3><p class="tt__where">ASU · with Prof. Tanmay Vachaspati</p><div class="tt__desc"><p>Python framework for Nambu–Goto domain walls on triangulated meshes with RK4 integration and computational topology, run on the ASU Sol supercomputer.</p></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Aug 2022 - Present</span>
+          <div>
+            <h3 class="tt__title">Quantum uncertainty of the black hole horizon</h3><p class="tt__where">ASU · with Prof. Maulik Parikh</p><div class="tt__desc"><p>Computed the quantum gravitational uncertainty in horizon area; now evaluating the uncertainty in the horizon radius.</p></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">May 2022 - Present</span>
+          <div>
+            <h3 class="tt__title">Flux tubes in non-Abelian gauge theories</h3><p class="tt__where">ASU · with Prof. Tanmay Vachaspati</p><div class="tt__desc"><p>Constructing electric flux tube solutions in classical non-Abelian gauge theory and analyzing their stability.</p></div></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Jun 2020 - Apr 2023</span>
+          <div>
+            <h3 class="tt__title">Double null gauge for flat space holography</h3><p class="tt__where">Remote collaboration with Prof. Chethan Krishnan, IISc Bangalore</p><div class="tt__desc"><p>Developed a double null gauge for asymptotically flat spacetime and found new asymptotic symmetries beyond supertranslations and superrotations.</p></div></div>
+        </li></ol></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Conferences and Talks</h2>
+  <div><ol class="tt"><li class="tt__item">
+          <span class="tt__when">Sep 2025</span>
+          <div>
+            <h3 class="tt__title">The Geometry of Machine Learning</h3><p class="tt__where">Center of Mathematical Sciences and Applications, Harvard University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Apr 2025</span>
+          <div>
+            <h3 class="tt__title">Unexciting solutions in exciting theories (Grad2Grad talk)</h3><p class="tt__where">Arizona State University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Apr 2025</span>
+          <div>
+            <h3 class="tt__title">New Gravitational Null Memories</h3><p class="tt__where">Southwest Strings 2025, Utah State University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Oct 2024</span>
+          <div>
+            <h3 class="tt__title">A Double Null Approach to Flat Space Holography (invited talk)</h3><p class="tt__where">University of Texas at Austin</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Oct 2024</span>
+          <div>
+            <h3 class="tt__title">Exciting Solutions in Unexciting Backgrounds</h3><p class="tt__where">APS Four Corners Meeting 2024, Northern Arizona University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Mar 2024</span>
+          <div>
+            <h3 class="tt__title">Quantum Width of the Black Hole Horizon</h3><p class="tt__where">Pacific Coast Gravity Meeting 2024, UC Santa Barbara</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Mar 2024</span>
+          <div>
+            <h3 class="tt__title">Quantum Width of the Black Hole Horizon</h3><p class="tt__where">Southwest Strings 2024, Texas A&M University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Oct 2023</span>
+          <div>
+            <h3 class="tt__title">Celestial Holography Kickoff Workshop</h3><p class="tt__where">Harvard University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Jul 2023</span>
+          <div>
+            <h3 class="tt__title">Gong show talk</h3><p class="tt__where">Strings 2023, Perimeter Institute for Theoretical Physics</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Apr 2023</span>
+          <div>
+            <h3 class="tt__title">Old Schwarzschild in a New Bottle</h3><p class="tt__where">Pacific Coast Gravity Meeting 2023, Caltech</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Mar 2023</span>
+          <div>
+            <h3 class="tt__title">Old Schwarzschild in a New Bottle</h3><p class="tt__where">Southwest Strings Meeting 2023, University of Arizona</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Oct 2022</span>
+          <div>
+            <h3 class="tt__title">Stability analysis of non-Abelian electric fields</h3><p class="tt__where">APS Four Corners Meeting 2022, University of New Mexico</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Apr 2022</span>
+          <div>
+            <h3 class="tt__title">A New Gauge for Flat Space</h3><p class="tt__where">Southwest Strings Meeting 2022, UT Austin</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Mar 2022</span>
+          <div>
+            <h3 class="tt__title">A New Gauge for Flat Space</h3><p class="tt__where">Pacific Coast Gravity Meeting 2022, UC Davis</p></div>
+        </li></ol></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Teaching</h2>
+  <div><ol class="tt"><li class="tt__item">
+          <span class="tt__when">Fall 2024 - Spring 2026</span>
+          <div>
+            <h3 class="tt__title">Math Methods for Physics I (PHY 202) and II (PHY 302)</h3><p class="tt__where">Arizona State University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Fall 2023 - Spring 2024</span>
+          <div>
+            <h3 class="tt__title">University Physics Lab with Python, for physics majors (PHY 122)</h3><p class="tt__where">Arizona State University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Summer 2022</span>
+          <div>
+            <h3 class="tt__title">Programming for Physicists with Python (PHY 202)</h3><p class="tt__where">Arizona State University</p></div>
+        </li><li class="tt__item">
+          <span class="tt__when">Fall 2021 - Spring 2023</span>
+          <div>
+            <h3 class="tt__title">University Physics Lab, for engineering majors (PHY 122)</h3><p class="tt__where">Arizona State University</p></div>
+        </li></ol></div>
+</section><section class="sec">
+  <h2 class="label sec__label">Certifications</h2>
+  <div><ul class="plain"><li>Quantitative Finance Boot Camp, The Erdős Institute (2025–26)</li><li>Deep Learning Boot Camp, The Erdős Institute (2025)</li><li><a href="https://coursera.org/verify/X8EYWCWVZFQG" target="_blank" rel="noopener">Financial Engineering and Risk Management</a> (Coursera)</li><li><a href="https://coursera.org/verify/0UY5FRO1MVHR" target="_blank" rel="noopener">Pricing Options with Mathematical Models</a> (Coursera)</li><li><a href="https://coursera.org/verify/specialization/4YPZFOG7VPX1" target="_blank" rel="noopener">Deep Learning Specialization</a> (Coursera)</li><li>AWS Cloud Practitioner Essentials</li></ul></div>
+</section>
+    </div>
+  </main>
+  <footer class="foot">
+  <div class="wrap foot__inner">
+    <span>© 2026 Jude Pereira · Built with Jekyll, hosted on GitHub Pages</span>
+    <span class="foot__links"><a href="mailto:jude.pereira@asu.edu">Email</a><a href="https://www.linkedin.com/in/judepereira25/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/jude2510" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=YKbuCuUAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://inspirehep.net/authors/1794695" target="_blank" rel="noopener">INSPIRE-HEP</a></span>
   </div>
 </footer>
-
-  </div>
 
   <script src="/assets/js/site.js" defer></script>
   

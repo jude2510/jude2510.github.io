@@ -32,25 +32,21 @@
           "item": "https://jude2510.github.io/projects/"
         }]
     }
-  </script><!-- Emoji favicon, no image asset needed -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
+  </script><!-- Favicon: a JP monogram, drawn inline -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0d10'/%3E%3Crect x='4' y='4' width='56' height='56' rx='9' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%2334d399'%3EJP%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0d10">
 
-  <!-- Set theme before paint to avoid a flash -->
+  <!-- Theme before first paint. Dark unless the reader chose light. -->
   <script>
     (function () {
       var t;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') {
-        // No explicit choice yet — follow the OS/browser preference.
-        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
     })();
   </script>
 
-  <!-- Fetch the display font in parallel with the CSS instead of after it -->
-  <link rel="preload" href="/assets/fonts/fraunces-variable.woff2" as="font" type="font/woff2" crossorigin>
-
+  <link rel="preload" href="/assets/fonts/plex-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
 
   <!-- Instant navigation: the browser fully renders a same-origin page once a
@@ -72,139 +68,96 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="site">
-    <header class="topbar">
-  <div class="topbar__inner"><a class="brand" href="/">Jude Pereira</a><nav class="topnav" aria-label="Primary"><a href="/"
-   class=""
-   ><span>About</span>
-</a>
-<a href="/projects/"
-   class=" is-active"
-   aria-current="page"><span>Projects</span>
-</a>
-<a href="/cv/"
-   class=""
-   ><span>CV</span>
-</a>
-<a href="/publications/"
-   class=""
-   ><span>Publications</span>
-</a>
-<a href="/news/"
-   class=""
-   ><span>News</span>
-</a>
-<button class="theme-toggle" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle color theme">
-        <span class="icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-        <span class="icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-      </button>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+  <div class="wrap bar__inner">
+    <a class="bar__brand" href="/" aria-label="Jude Pereira, home">
+      <span class="bar__mark" aria-hidden="true">JP</span>
+      <span>Jude Pereira</span>
+    </a>
+    <nav class="bar__nav" aria-label="Main"><a class="bar__link" href="/">About</a><a class="bar__link" href="/projects/" aria-current="page">Projects</a><a class="bar__link" href="/cv/">CV</a><a class="bar__link" href="/publications/">Publications</a><a class="bar__link" href="/news/">News</a></nav>
+    <button class="bar__theme" id="theme-toggle" type="button" aria-label="Switch between dark and light">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
 </header>
 
-<!-- Mobile floating island --><nav class="island" id="island" aria-label="Primary mobile">
-  <div class="island__popover" id="island-more-panel" role="menu"><a href="/publications/"
-   class=""
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span>Publications</span>
-</a>
-<a href="/news/"
-   class=""
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>News</span>
-</a>
-<div class="island__divider"></div><button type="button" role="menuitem" id="theme-toggle-m">
-      <span class="icon-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
-      <span class="icon-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>
-      <span>theme</span>
-    </button>
-  </div>
-
-  <div class="island__bar"><a href="/"
-   class="island__item"
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-5 8-5s8 1.7 8 5"/></svg><span>About</span>
-</a>
-<a href="/projects/"
-   class="island__item is-active"
-   aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Projects</span>
-</a>
-<a href="/cv/"
-   class="island__item"
-   ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4"/><rect x="4" y="5" width="16" height="17" rx="2"/><path d="M8 11h8M8 15h5"/></svg><span>CV</span>
-</a>
-<button type="button" class="island__item island__more" id="island-more"
-            aria-expanded="false" aria-controls="island-more-panel"
-            aria-label="More navigation">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
-    </button>
-  </div>
-</nav>
-
-    <main class="content" id="main" tabindex="-1">
-      <div class="container">
-        <div class="page-header">
-  <h1>Projects</h1>
-  <p class="lead">Quant research and AI engineering, and the theoretical physics research behind them.</p>
-</div><section class="project-group project-group--featured">
-    <div class="project-group__head">
-      <h2>Quant Research & AI Engineering</h2><span class="badge">Current focus</span></div><p class="project-group__note">Production analytics, LLM agents, and pricing, hedging, and risk models, built and tested end to end.</p><div class="cards"><a class="card" href="/projects/agentic-backtester/"><div class="card__body">
-    <h3 class="card__title">Agentic Backtester</h3><ul class="card__topics"><li class="topic">LLM agents</li><li class="topic">Backtesting</li><li class="topic">AWS</li></ul><p class="card__desc">LLM agents turn a plain-English strategy into a real-data backtest in under a minute, at ~$0.05 a run.</p>
-  </div>
-</a>
-<a class="card" href="/projects/fennel-markets/"><div class="card__body">
-    <h3 class="card__title">Portfolio Analytics & AI at Fennel Markets</h3><ul class="card__topics"><li class="topic">Portfolio analytics</li><li class="topic">Backtesting</li><li class="topic">AI agents</li></ul><p class="card__desc">Production portfolio-analytics APIs, a five-strategy backtesting engine, and AI portfolio insights.</p>
-  </div>
-</a>
-<a class="card" href="/projects/deep-hedging/"><div class="card__body">
-    <h3 class="card__title">Deep Hedging</h3><ul class="card__topics"><li class="topic">Derivatives hedging</li><li class="topic">Deep learning</li><li class="topic">Risk measures</li></ul><p class="card__desc">Neural hedging with the volatility regime hidden: within 2% of an oracle that can see it.</p>
-  </div>
-</a>
-<a class="card" href="/projects/price-with-a-smile/"><div class="card__body">
-    <h3 class="card__title">Price with a Smile: Local Volatility Surface & Backtest</h3><ul class="card__topics"><li class="topic">Volatility surfaces</li><li class="topic">PDE pricing</li><li class="topic">HPC</li></ul><p class="card__desc">Top project, Erdős Fall 2025. SPX local-volatility backtest, cut from 5 hours to 12 minutes on HPC.</p>
-  </div>
-</a>
-<a class="card" href="/projects/fraud-detection/"><div class="card__body">
-    <h3 class="card__title">Fraud Detection with Deep Learning</h3><ul class="card__topics"><li class="topic">Anomaly detection</li><li class="topic">Autoencoders</li><li class="topic">Unsupervised learning</li></ul><p class="card__desc">First prize, Erdős Summer 2025. Fraud autoencoder: 0.80 ROC-AUC, nearly 2× baseline precision.</p>
-  </div>
-</a>
-</div></section><section class="project-group">
-    <div class="project-group__head">
-      <h2>Theoretical Physics Research</h2></div><p class="project-group__note">Ph.D. research at ASU — new solutions in gauge theory, quantum fluctuations of black holes, and the symmetries of spacetime.</p><div class="threads"><a class="thread thread--link" href="/projects/flux-tubes/">
-          <span class="thread__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.8" cy="12" r="2.3" fill="currentColor"/><circle cx="20.2" cy="12" r="2.3"/><path d="M5.6 10.2C9 6.4 15 6.4 18.4 10.2M5.6 13.8c3.4 3.8 9.4 3.8 12.8 0M6.6 12h10.8"/></svg></span>
-          <div class="thread__body">
-            <h3 class="thread__name">Flux Tubes in Non-Abelian Gauge Theory</h3>
-            <p class="thread__q">Can a classical Yang–Mills electric field hold together as a flux tube, and does it survive once you perturb it?
-</p>
-          </div><ul class="thread__evidence"><li>3× Phys. Rev. D</li><li>SU(2) · SU(3)</li><li>May 2022 – present</li></ul></a><a class="thread thread--link" href="/projects/black-hole-horizon/">
-          <span class="thread__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10.5" ry="3.4"/><path d="M5.6 8.6a7 7 0 0 1 12.8 0"/></svg></span>
-          <div class="thread__body">
-            <h3 class="thread__name">Quantum Fluctuations of Black-Hole Horizons</h3>
-            <p class="thread__q">Once gravity is quantized, how sharply defined is the area of a black hole's horizon?
-</p>
-          </div><ul class="thread__evidence"><li>JHEP 2025</li><li>Linearized quantum gravity</li><li>Aug 2022 – present</li></ul></a><a class="thread thread--link" href="/projects/flat-space-symmetries/">
-          <span class="thread__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="3.8" rx="8" ry="1.8"/><ellipse cx="12" cy="20.2" rx="8" ry="1.8"/><path d="M4 3.8 20 20.2M20 3.8 4 20.2"/></svg></span>
-          <div class="thread__body">
-            <h3 class="thread__name">Symmetries of Flat Spacetime</h3>
-            <p class="thread__q">Which symmetries live at the null boundary of flat spacetime, and which of them carry physical charges?
-</p>
-          </div><ul class="thread__evidence"><li>Double null gauge</li><li>Hypertranslations · hyperrotations</li><li>Page curve in flat space</li></ul></a><a class="thread thread--link" href="/projects/domain-walls/">
-          <span class="thread__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M7.25 11.5h9.5M12 20l-4.75-8.5M12 20l4.75-8.5"/></svg></span>
-          <div class="thread__body">
-            <h3 class="thread__name">Fragmentation of Relativistic Domain Walls</h3>
-            <p class="thread__q">Do closed domain walls break up into stable fragments, the way cosmic-string loops do, or does every piece collapse?
-</p>
-          </div><ul class="thread__evidence"><li>ngwall · Python · RK4</li><li>Triangle meshes + surgery</li><li>ASU Sol supercomputer</li></ul></a></div></section>
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <header class="head">
+  <h1>Projects</h1><p class="head__lead">Quant research and AI engineering, and the theoretical physics research behind them.</p></header><section class="sec">
+    <h2 class="label sec__label">Quant Research & AI Engineering<br><span class="badge-live"><span class="dot" aria-hidden="true"></span>Current focus</span></h2>
+    <div><p class="sec__note">Production analytics, LLM agents, and pricing, hedging, and risk models, built and tested end to end.</p><ul class="plist"><li>
+          <a class="prow" href="/projects/agentic-backtester/">
+            <div>
+              <h3 class="prow__title">Agentic Backtester</h3><p class="prow__metric">< 1 min per backtest · ~$0.05 a run</p><p class="prow__desc">LLM agents turn a plain-English trading strategy into Backtrader code, backtest it on real market data, and write up the results.</p><ul class="chips"><li class="chip">LLM agents</li><li class="chip">Backtesting</li><li class="chip">AWS</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li><li>
+          <a class="prow" href="/projects/fennel-markets/">
+            <div>
+              <h3 class="prow__title">Portfolio Analytics & AI at Fennel Markets</h3><p class="prow__metric">Production APIs · 5-strategy backtester</p><p class="prow__desc">Portfolio-performance APIs, a backtesting engine, and AI portfolio insights for a retail investing app.</p><ul class="chips"><li class="chip">Portfolio analytics</li><li class="chip">Backtesting</li><li class="chip">AI agents</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li><li>
+          <a class="prow" href="/projects/deep-hedging/">
+            <div>
+              <h3 class="prow__title">Deep Hedging</h3><p class="prow__metric">Within 2% of the regime-aware oracle</p><p class="prow__desc">Neural networks that hedge options under transaction costs, here with the volatility regime hidden from them.</p><ul class="chips"><li class="chip">Derivatives hedging</li><li class="chip">Deep learning</li><li class="chip">Risk measures</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li><li>
+          <a class="prow" href="/projects/price-with-a-smile/">
+            <div>
+              <h3 class="prow__title">Price with a Smile: Local Volatility Surface & Backtest</h3><p class="prow__metric">5h → 12m on HPC · Top project, Erdős 2025</p><p class="prow__desc">An arbitrage-free SPX option surface, Dupire local volatility, and a delta-hedging backtest against Black–Scholes.</p><ul class="chips"><li class="chip">Volatility surfaces</li><li class="chip">PDE pricing</li><li class="chip">HPC</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li><li>
+          <a class="prow" href="/projects/fraud-detection/">
+            <div>
+              <h3 class="prow__title">Fraud Detection with Deep Learning</h3><p class="prow__metric">0.80 ROC-AUC · 1st prize, Erdős 2025</p><p class="prow__desc">An unsupervised autoencoder for card fraud, built on 600,000 real transactions with a team of five.</p><ul class="chips"><li class="chip">Anomaly detection</li><li class="chip">Autoencoders</li><li class="chip">Unsupervised learning</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li></ul>
+    </div>
+  </section><section class="sec">
+    <h2 class="label sec__label">Theoretical Physics Research</h2>
+    <div><p class="sec__note">Ph.D. research at ASU — new solutions in gauge theory, quantum fluctuations of black holes, and the symmetries of spacetime.</p><ul class="plist"><li>
+          <a class="prow" href="/projects/flux-tubes/">
+            <div>
+              <h3 class="prow__title">Flux Tubes in Non-Abelian Gauge Theory</h3><p class="prow__metric">3 papers in Phys. Rev. D + 1 preprint</p><p class="prow__desc">Constructing classical electric flux tube solutions of Yang–Mills theory and testing whether they survive perturbations.</p><ul class="chips"><li class="chip">Yang–Mills theory</li><li class="chip">Classical solutions</li><li class="chip">Stability analysis</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li><li>
+          <a class="prow" href="/projects/black-hole-horizon/">
+            <div>
+              <h3 class="prow__title">Quantum Fluctuations of Black-Hole Horizons</h3><p class="prow__metric">JHEP 2025</p><p class="prow__desc">How much the area of a black hole&#39;s horizon fluctuates once the metric itself is treated quantum mechanically.</p><ul class="chips"><li class="chip">Quantum gravity</li><li class="chip">Black holes</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li><li>
+          <a class="prow" href="/projects/flat-space-symmetries/">
+            <div>
+              <h3 class="prow__title">Symmetries of Flat Spacetime</h3><p class="prow__metric">5 papers · incl. JHEP 2025</p><p class="prow__desc">A double null gauge for asymptotically flat spacetime, new asymptotic symmetries, and the Page curve in flat space.</p><ul class="chips"><li class="chip">Asymptotic symmetries</li><li class="chip">Flat-space holography</li><li class="chip">Black-hole information</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li><li>
+          <a class="prow" href="/projects/domain-walls/">
+            <div>
+              <h3 class="prow__title">Fragmentation of Relativistic Domain Walls</h3><p class="prow__metric">ngwall · ASU Sol supercomputer</p><p class="prow__desc">ngwall, a Python evolver for relativistic Nambu–Goto domain walls on triangle meshes, run at scale on ASU&#39;s Sol supercomputer.</p><ul class="chips"><li class="chip">Numerical simulation</li><li class="chip">HPC</li><li class="chip">Cosmology</li></ul></div>
+            <span class="prow__arrow" aria-hidden="true">→</span>
+          </a>
+        </li></ul>
+    </div>
+  </section>
 
 
-      </div>
-    </main>
-    <footer class="site-footer">
-  <div class="container">
-    <span>© 2026 Jude Pereira</span>
-    <span>Built with <a href="https://jekyllrb.com/" target="_blank" rel="noopener">Jekyll</a> · Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></span>
+    </div>
+  </main>
+  <footer class="foot">
+  <div class="wrap foot__inner">
+    <span>© 2026 Jude Pereira · Built with Jekyll, hosted on GitHub Pages</span>
+    <span class="foot__links"><a href="mailto:jude.pereira@asu.edu">Email</a><a href="https://www.linkedin.com/in/judepereira25/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/jude2510" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=YKbuCuUAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://inspirehep.net/authors/1794695" target="_blank" rel="noopener">INSPIRE-HEP</a></span>
   </div>
 </footer>
-
-  </div>
 
   <script src="/assets/js/site.js" defer></script>
   
